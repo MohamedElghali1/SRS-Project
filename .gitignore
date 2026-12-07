@@ -3,3 +3,5 @@ Generated QA/.venv/
 Generated QA/arta/
 Generated QA/vale/
 __pycache__/
+# Word / PowerPoint lock files
+~$*
