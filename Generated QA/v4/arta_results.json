@@ -1,0 +1,263 @@
+{
+ "baseline": {
+  "label": "Revised list: 22 FRs and 11 NFRs",
+  "analysed": 33,
+  "findings": [
+   {
+    "req": "FR-09",
+    "smell": "Vague Pronoun",
+    "start": 59,
+    "stop": 64,
+    "word": "which",
+    "inside_word": false
+   },
+   {
+    "req": "FR-10",
+    "smell": "Subjective Language",
+    "start": 72,
+    "stop": 75,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-10",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 92,
+    "stop": 101,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-13",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 105,
+    "stop": 114,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-17",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-02",
+    "smell": "Subjective Language",
+    "start": 20,
+    "stop": 29,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Subjective Language",
+    "start": 25,
+    "stop": 28,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-06",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 17,
+    "stop": 21,
+    "word": "back",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-07",
+    "smell": "Subjective Language",
+    "start": 24,
+    "stop": 32,
+    "word": "personal",
+    "inside_word": false
+   }
+  ],
+  "errors": []
+ },
+ "original": {
+  "label": "Original list: 30 FRs and 11 NFRs",
+  "analysed": 41,
+  "findings": [
+   {
+    "req": "FR-07",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 22,
+    "stop": 27,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "FR-07",
+    "smell": "Subjective Language",
+    "start": 28,
+    "stop": 31,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "FR-12",
+    "smell": "Vague Pronoun",
+    "start": 59,
+    "stop": 64,
+    "word": "which",
+    "inside_word": false
+   },
+   {
+    "req": "FR-13",
+    "smell": "Subjective Language",
+    "start": 72,
+    "stop": 75,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-13",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 92,
+    "stop": 101,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-17",
+    "smell": "Negative Statement",
+    "start": 17,
+    "stop": 20,
+    "word": "not",
+    "inside_word": false
+   },
+   {
+    "req": "FR-17",
+    "smell": "Subjective Language",
+    "start": 89,
+    "stop": 92,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-18",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "FR-19",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 67,
+    "stop": 76,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-25",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-02",
+    "smell": "Subjective Language",
+    "start": 20,
+    "stop": 29,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Subjective Language",
+    "start": 25,
+    "stop": 28,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-06",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 17,
+    "stop": 21,
+    "word": "back",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-07",
+    "smell": "Subjective Language",
+    "start": 24,
+    "stop": 32,
+    "word": "personal",
+    "inside_word": false
+   }
+  ],
+  "errors": []
+ },
+ "corrected": {
+  "label": "Revised list after corrective actions",
+  "analysed": 33,
+  "findings": [
+   {
+    "req": "FR-10",
+    "smell": "Subjective Language",
+    "start": 79,
+    "stop": 82,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-13",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 125,
+    "stop": 134,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-17",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-02",
+    "smell": "Subjective Language",
+    "start": 20,
+    "stop": 29,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Subjective Language",
+    "start": 25,
+    "stop": 28,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-06",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 17,
+    "stop": 21,
+    "word": "back",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-07",
+    "smell": "Subjective Language",
+    "start": 24,
+    "stop": 32,
+    "word": "personal",
+    "inside_word": false
+   }
+  ],
+  "errors": []
+ }
+}

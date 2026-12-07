@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row between">
+  <h1>Hi {{ user.first_name|default:user.username }}</h1>
+  <div class="row">
+    <form method="post" action="{% url 'leak' %}"><button class="btn ghost">💧 Simulate leak sensor</button></form>
+    <a class="btn" href="{% url 'new_request' %}">+ Post a request</a>
+  </div>
+</div>
+
+<h2>Waiting for you</h2>
+{% for item in open_requests %}
+<a class="card item" href="{% url 'request' item.pk %}">
+  <div class="row between"><b>{{ item.description|truncatechars:70 }}</b>
+    <span class="pill">{{ item.quotations.count }} quotation{{ item.quotations.count|pluralize }}</span></div>
+  <p class="muted">{{ item.category }} · {{ item.date|date:"D j M" }}</p>
+</a>
+{% empty %}<p class="card muted">No open requests.</p>{% endfor %}
+
+<h2>Bookings</h2>
+{% include "booking_list.html" %}
+{% endblock %}

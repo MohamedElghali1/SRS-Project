@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="narrow">
+  <div class="card">
+    <h1>Log in to hmsp</h1>
+    <form method="post" class="stack">
+      {% if form.errors %}<p class="flash error">Wrong username or password, or the account is suspended.</p>{% endif %}
+      <input name="username" placeholder="Username" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button class="btn">Continue</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Try the demo in one click</h3>
+    <div class="row">
+      <form method="post"><input type="hidden" name="username" value="sara"><input type="hidden" name="password" value="demo"><button class="btn ghost">Customer</button></form>
+      <form method="post"><input type="hidden" name="username" value="omar"><input type="hidden" name="password" value="demo"><button class="btn ghost">Technician</button></form>
+      <form method="post"><input type="hidden" name="username" value="admin"><input type="hidden" name="password" value="admin"><button class="btn ghost">Administrator</button></form>
+    </div>
+  </div>
+</div>
+{% endblock %}

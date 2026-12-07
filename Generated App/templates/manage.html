@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<div class="grid stats">
+  {% for label, value in stats %}<div class="card"><span class="muted">{{ label }}</span><p class="number">{{ value }}</p></div>{% endfor %}
+</div>
+
+<h2>Technicians waiting for approval</h2>
+{% for t in waiting %}
+<div class="card row between">
+  <div class="row"><img class="thumb" src="{{ t.id_document }}" alt="ID of {{ t.name }}"><div><b>{{ t.name }}</b><p class="muted">{{ t.category }}</p></div></div>
+  <form method="post" class="row"><input type="hidden" name="pk" value="{{ t.pk }}">
+    <button class="btn" name="action" value="Approved">Approve</button>
+    <button class="btn ghost" name="action" value="Rejected">Reject</button></form>
+</div>
+{% empty %}<p class="card muted">Nobody is waiting.</p>{% endfor %}
+
+<h2>Complaints</h2>
+{% for c in complaints %}
+<div class="card">
+  <b>Booking #{{ c.booking.pk }}: {{ c.booking.quotation.request.description|truncatechars:60 }}</b>
+  <p class="muted">{{ c.booking.quotation.request.customer.name }} about {{ c.booking.quotation.technician.name }} · {{ c.booking.status }} · {{ c.booking.quotation.price }} EGP</p>
+  <p>“{{ c.text }}”</p>
+  {% if c.decision %}<span class="pill grey">Resolved: {{ c.decision }}</span>
+  {% else %}<form method="post" class="row"><input type="hidden" name="pk" value="{{ c.pk }}"><input name="decision" placeholder="Your decision" required><button class="btn" name="action" value="resolve">Resolve</button></form>{% endif %}
+</div>
+{% empty %}<p class="card muted">No complaints.</p>{% endfor %}
+
+<h2>Recent bookings</h2>
+<div class="card">
+  {% for b in recent %}
+  <div class="row between line">
+    <span><b>#{{ b.pk }}</b> {{ b.quotation.request.description|truncatechars:50 }} <span class="muted">{{ b.quotation.request.customer.name }} with {{ b.quotation.technician.name }}</span></span>
+    <span>{{ b.quotation.price }} EGP <span class="pill {% if b.status == 'Cancelled' %}grey{% endif %}">{{ b.status }}{% if b.paid %} · Paid{% endif %}</span></span>
+  </div>
+  {% empty %}<p class="muted">No bookings yet.</p>{% endfor %}
+</div>
+
+<h2>Service categories</h2>
+<div class="card">
+  {% for c in categories %}
+  <form method="post" class="row"><input type="hidden" name="pk" value="{{ c.pk }}">
+    <input name="icon" value="{{ c.icon }}" class="tiny" aria-label="Icon"><input name="name" value="{{ c.name }}" aria-label="Name">
+    <button class="btn ghost" name="action" value="category">Save</button>
+    <button class="link" name="action" value="toggle_category">{% if c.active %}Remove{% else %}Restore{% endif %}</button>
+  </form>
+  {% endfor %}
+  <form method="post" class="row"><input name="icon" placeholder="🔧" class="tiny" aria-label="Icon"><input name="name" placeholder="New category" required>
+    <button class="btn" name="action" value="category">Add</button></form>
+</div>
+
+<h2>User accounts</h2>
+<div class="card">
+  {% for u in users %}
+  <form method="post" class="row between line"><input type="hidden" name="pk" value="{{ u.pk }}">
+    <span><b>{{ u.name }}</b> <span class="muted">{{ u.role }}</span>{% if not u.is_active %} <span class="pill grey">Suspended</span>{% endif %}</span>
+    <button class="link" name="action" value="toggle_user">{% if u.is_active %}Suspend{% else %}Reactivate{% endif %}</button>
+  </form>
+  {% endfor %}
+</div>
+{% endblock %}

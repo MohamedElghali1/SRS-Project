@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+{% with q=booking.quotation %}
+<div class="card">
+  <div class="row between">
+    <h1>Booking #{{ booking.pk }}</h1>
+    <span class="price">{{ q.price }} EGP</span>
+  </div>
+  <p>{{ q.request.description }}</p>
+  <p class="muted">{{ q.request.category }} · {{ q.request.address }} · {{ q.request.date|date:"l j F" }}</p>
+  <p class="muted">Customer: {{ q.request.customer.name }} {{ q.request.customer.phone }} · Technician: {{ q.technician.name }} {{ q.technician.phone }}</p>
+  {% if booking.status == 'Cancelled' %}
+    <p class="flash error">This booking was cancelled.</p>
+  {% else %}
+    <ol class="steps">{% for name, reached in steps %}<li {% if reached %}class="on"{% endif %}>{{ name }}</li>{% endfor %}</ol>
+  {% endif %}
+
+  {% if technician and booking.next_status %}
+    <form method="post"><button class="btn" name="action" value="advance">Mark as {{ booking.next_status }}</button></form>
+  {% endif %}
+  {% if customer and booking.status == 'Booked' %}
+    <form method="post"><button class="btn ghost" name="action" value="cancel">Cancel booking</button></form>
+  {% endif %}
+</div>
+
+{% if booking.status == 'Completed' %}
+  {% if booking.paid %}
+    <p class="flash success">Paid: {{ q.price }} EGP by bank card.</p>
+  {% elif customer %}
+    <div class="card">
+      <h2>Pay by card</h2>
+      <p class="muted">Simulated gateway: keep the test number to approve, or use 4000 0000 0000 0002 to see a decline.</p>
+      <form method="post" class="stack">
+        <input name="card" value="4242 4242 4242 4242" autocomplete="off" required>
+        <button class="btn" name="action" value="pay">Pay {{ q.price }} EGP</button>
+      </form>
+    </div>
+  {% endif %}
+
+  {% if booking.rating %}
+    <div class="card"><p><span class="star">★</span> {{ booking.rating }} / 5</p><p>{{ booking.review }}</p></div>
+  {% elif customer %}
+    <div class="card">
+      <h2>Rate {{ q.technician.name }}</h2>
+      <form method="post" class="stack">
+        <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <textarea name="text" rows="3" placeholder="How did it go?"></textarea>
+        <button class="btn" name="action" value="review">Send review</button>
+      </form>
+    </div>
+  {% endif %}
+{% endif %}
+
+{% if customer %}
+  <details class="card">
+    <summary>Report a problem</summary>
+    {% for complaint in booking.complaints.all %}<p>“{{ complaint.text }}” <span class="muted">{{ complaint.decision|default:"Waiting for the administrator." }}</span></p>{% endfor %}
+    <form method="post" class="stack">
+      <textarea name="text" rows="3" placeholder="Describe the problem" required></textarea>
+      <button class="btn ghost" name="action" value="complain">Send complaint</button>
+    </form>
+  </details>
+{% endif %}
+{% endwith %}
+{% endblock %}

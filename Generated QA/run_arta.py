@@ -21,6 +21,8 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ARTA = HERE / 'arta'
+V4 = 'v4' in sys.argv[1:]
+OUT = HERE / 'v4' if V4 else HERE
 COLUMNS = {  # smell title in ARTA's code -> column in ARTA's published word list
     'Subjective Language': 'Subjective Language',
     'Ambiguous Adverbs and Adjectives': 'Ambiguous Adv, Adj',
@@ -121,17 +123,19 @@ def literals(path, *names):
 
 
 def sets():
-    srs = load('content_team', ROOT / 'Generated SRS' / 'build' / 'content.py')
-    fixes, = literals(ROOT / 'Generated SRS' / 'v3' / 'build' / 'extra.py', 'FIXES')
+    base = ROOT / 'Generated SRS'
+    srs = load('content_team', base / ('v4' if V4 else '') / 'build' / 'content.py')
+    fixes, = literals(base / ('v4' if V4 else 'v3') / 'build' / 'extra.py', 'FIXES')
     fr = lambda rows: [(f'FR-{i:02d}', r[1]) for i, r in enumerate(rows, 1)]
     nfr = [(f'NFR-{i:02d}', r[1]) for i, r in enumerate(srs.NFR, 1)]
     revised = fr(srs.REVISED) + nfr
-    return {'baseline': ('Revised list: 45 FRs and 15 NFRs', revised),
-            'original': ('Original list: 69 FRs and 15 NFRs', fr(srs.ORIGINAL) + nfr),
+    return {'baseline': (f'Revised list: {len(srs.REVISED)} FRs and {len(srs.NFR)} NFRs', revised),
+            'original': (f'Original list: {len(srs.ORIGINAL)} FRs and {len(srs.NFR)} NFRs', fr(srs.ORIGINAL) + nfr),
             'corrected': ('Revised list after corrective actions', [(i, fixes.get(i, t)) for i, t in revised])}
 
 
 def main():
+    OUT.mkdir(exist_ok=True)
     results, page = {}, []
     for key, (label, requirements) in sets().items():
         findings, errors, text_of = analyse(requirements)
@@ -148,8 +152,8 @@ def main():
             page.append(f"<tr><td>{f['req']}</td><td>{html.escape(f['smell'])}</td><td>{html.escape(t[:a])}"
                         f"<mark>{html.escape(t[a:b])}</mark>{html.escape(t[b:])}</td></tr>")
         page.append('</table>')
-    (HERE / 'arta_results.json').write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding='utf-8')
-    (HERE / 'arta_report.html').write_text(
+    (OUT / 'arta_results.json').write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding='utf-8')
+    (OUT / 'arta_report.html').write_text(
         '<!doctype html><meta charset="utf-8"><title>ARTA findings</title><style>body{font:14px Segoe UI,Arial;margin:24px}'
         'table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}'
         'th{background:#e8edf3}mark{background:#ffe45c}</style>'

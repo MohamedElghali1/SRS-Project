@@ -44,6 +44,23 @@ Knowledge graph: `graphify-out/` (`graphify query "<question>"`).
 - Requirements use "shall". Original IDs are FR-01 to FR-69, revised IDs FR-01 to FR-45.
 - A change to requirements must be carried into the matrices, mapping table and diagrams.
 
+## v4: the simple version (team's latest instruction)
+
+The team asked to simplify the project to the level of the sample: 30 original requirements (10 per member), 22 revised,
+11 NFRs, no Guest or Time actor, Administrator on the right of the use case diagram, three sequence diagrams without phase title bars (the first in two parts), the activity
+diagram showing the normal route plus two detailed ones (technician approval, booking and payment), unnumbered messages, and the team's leak sensor state diagram.
+Text: `Generated SRS/v4/build/content.py`; diagrams: `Generated Diagrams/v4/`. It replaces the counts and the Guest term
+above. The document follows the lecturer's five chapters (Introduction, System Analysis, System Design, Implementation and
+Testing, Conclusion), with a 3-4 line description after each diagram and the main sequence both full and divided.
+The Django showcase of the 22 requirements is `Generated App/` (see its README; no security, for
+Vercel). Chapter 4.1 describes it with screenshots (`Generated SRS/v4/build/shots.py` retakes them). v3, the presentation and the
+prototypes still describe 45. Wording fixes and tool verdicts: `Generated SRS/v4/build/extra.py`. After a requirement
+change, run `run_arta.py v4` and `run_vale.py v4` (results in `Generated QA/v4/`) and retake the two `*_report.png`.
+
+```powershell
+python "Generated SRS\v4\build\build_v4.py"
+```
+
 ## Rebuild
 
 ```powershell
@@ -55,7 +72,7 @@ Re-renders changed diagrams into `Generated Diagrams/png/` (draw.io viewer in he
 Diagrams are edited directly in `Generated Diagrams/*.drawio`; the text lives in `Generated SRS/build/content.py`.
 No pip packages needed.
 
-### v3: team's document plus the quality report (the one to submit)
+### v3: team's 45-requirement document plus the quality report
 
 Run in this order after a requirement changes (the first two only then; they need `Generated QA/.venv`, `arta/` and
 `vale/`, which are not in git):

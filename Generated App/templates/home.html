@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <input type="radio" name="side" id="hire" checked><input type="radio" name="side" id="work">
+  <div class="toggle"><label for="hire">Hire</label><label for="work">Work</label></div>
+  <div class="pane hire">
+    <h1>Home repairs at the speed of your day</h1>
+    <p>Post what is broken, compare quotations from checked technicians, and pay when the job is done.</p>
+    <a class="btn big" href="{% url 'new_request' %}">Get started →</a>
+  </div>
+  <div class="pane work">
+    <h1>Steady work, close to you</h1>
+    <p>Upload your ID, get approved, and send your price for requests in your trade.</p>
+    <a class="btn big" href="{% url 'register' %}?role=Technician">Become a technician →</a>
+  </div>
+</section>
+
+<h2 id="categories">Find technicians for every kind of fix</h2>
+<div class="grid three">
+  {% for category in categories %}
+  <a class="card tile" href="{% url 'new_request' %}?category={{ category.pk }}">
+    <span class="icon">{{ category.icon }}</span>
+    <b>{{ category.name }}</b>
+    <small>{{ category.available }} available</small>
+  </a>
+  {% endfor %}
+</div>
+
+<h2>Technicians customers rate highly</h2>
+<div class="grid four">
+  {% for technician in technicians %}
+  <article class="card">
+    <span class="avatar">{{ technician.name|slice:":1" }}</span>
+    <h3>{{ technician.name }}</h3>
+    <p class="muted">{{ technician.category }}</p>
+    <p><span class="star">★</span> {{ technician.rating|default:"New" }} · {{ technician.jobs_done }} job{{ technician.jobs_done|pluralize }}</p>
+    <span class="pill">ID checked</span>
+  </article>
+  {% endfor %}
+</div>
+
+<h2 id="how">How it works</h2>
+<div class="grid three">
+  <article class="card"><h3>1. Post a request</h3><p>Choose a category, describe the problem, add a photo and a date.</p></article>
+  <article class="card"><h3>2. Compare quotations</h3><p>Sort by price or rating and accept the one you like.</p></article>
+  <article class="card"><h3>3. Track, pay, review</h3><p>Follow the booking until it is Completed, then pay by card.</p></article>
+</div>
+{% endblock %}

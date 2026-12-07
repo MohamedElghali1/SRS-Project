@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <span class="pill">{{ item.category }}</span>
+  <h1>{{ item.description }}</h1>
+  <p class="muted">{{ item.address }} · {{ item.date|date:"l j F" }} · posted by {{ item.customer.name }}</p>
+  {% if item.photo %}<img class="photo" src="{{ item.photo }}" alt="Photo of the problem">{% endif %}
+</div>
+
+{% if item.booking and owner %}
+  <p class="flash">This request is booked. <a href="{% url 'booking' item.booking.pk %}">Open the booking</a></p>
+{% endif %}
+
+{% if owner %}
+  <div class="row between">
+    <h2>Quotations ({{ quotations|length }})</h2>
+    <div class="row">Sort by
+      <a class="pill {% if sort != 'price' %}grey{% endif %}" href="?sort=price">Price</a>
+      <a class="pill {% if sort != 'rating' %}grey{% endif %}" href="?sort=rating">Rating</a>
+    </div>
+  </div>
+  {% for quotation in quotations %}
+  <article class="card row between">
+    <div class="row">
+      <span class="avatar">{{ quotation.technician.name|slice:":1" }}</span>
+      <div>
+        <b>{{ quotation.technician.name }}</b>
+        <p><span class="star">★</span> {{ quotation.technician.rating|default:"New" }} · {{ quotation.technician.jobs_done }} job{{ quotation.technician.jobs_done|pluralize }}</p>
+        <p class="muted">{{ quotation.note }}</p>
+      </div>
+    </div>
+    <div class="right">
+      <p class="price">{{ quotation.price }} EGP</p>
+      {% if not item.booking %}<form method="post" action="{% url 'accept' quotation.pk %}"><button class="btn">Accept</button></form>{% endif %}
+    </div>
+  </article>
+  {% empty %}<p class="card muted">No quotations yet. Technicians in this category were notified.</p>{% endfor %}
+{% elif item.booking %}
+  <p class="flash">This request is no longer open.</p>
+{% else %}
+  <div class="card">
+    <h2>{% if mine %}Update your quotation{% else %}Send a quotation{% endif %}</h2>
+    <form method="post" class="stack">
+      <label>Price in EGP <input type="number" name="price" min="1" value="{{ mine.price }}" required></label>
+      <label>Note <textarea name="note" rows="3" maxlength="300">{{ mine.note }}</textarea></label>
+      <button class="btn">Send quotation</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

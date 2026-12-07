@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HMSP: home maintenance, done right{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="{% url 'home' %}">hmsp<span>.</span></a>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">{% if user.role == 'Technician' %}Find work{% elif user.role == 'Customer' %}My jobs{% else %}Dashboard{% endif %}</a>
+      <a href="{% url 'notifications' %}">Notifications</a>
+      <a href="{% url 'profile' %}">Profile</a>
+    {% else %}
+      <a href="{% url 'home' %}#categories">Hire a technician</a>
+      <a href="{% url 'register' %}?role=Technician">Find work</a>
+      <a href="{% url 'home' %}#how">How it works</a>
+    {% endif %}
+  </nav>
+  <div class="actions">
+    {% if user.is_authenticated %}
+      <span class="avatar small">{{ user.name|slice:":1"|upper }}</span>
+      <form method="post" action="{% url 'logout' %}"><button class="link">Log out</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a>
+      <a class="btn" href="{% url 'register' %}">Sign up</a>
+    {% endif %}
+  </div>
+</header>
+<main>
+  {% for message in messages %}<p class="flash {{ message.tags }}">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

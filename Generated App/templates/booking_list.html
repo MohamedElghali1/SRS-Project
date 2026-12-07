@@ -1,0 +1,8 @@
+{% for booking in bookings %}
+<a class="card item" href="{% url 'booking' booking.pk %}">
+  <div class="row between"><b>{{ booking.quotation.request.description|truncatechars:70 }}</b>
+    <span class="pill {% if booking.status == 'Cancelled' %}grey{% endif %}">{{ booking.status }}{% if booking.paid %} · Paid{% endif %}</span></div>
+  <p class="muted">{{ booking.quotation.request.category }} · {{ booking.quotation.price }} EGP ·
+    {% if user.role == 'Customer' %}{{ booking.quotation.technician.name }}{% else %}{{ booking.quotation.request.customer.name }}{% endif %}</p>
+</a>
+{% empty %}<p class="card muted">No bookings yet.</p>{% endfor %}

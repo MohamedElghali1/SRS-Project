@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hmsp-demo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["Generated App/manage.py", "runserver", "8765"],
+      "port": 8765
+    }
+  ]
+}

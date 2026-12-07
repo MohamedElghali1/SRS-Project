@@ -1,0 +1,36 @@
+
+=== Revised list: 22 FRs and 10 NFRs: 32 requirements, 9 findings, 0 errors
+FR-09   Vague Pronoun                      'which'
+FR-10   Subjective Language                'Way'
+FR-10   Open-ended, non-verifiable terms   'Completed'
+FR-13   Open-ended, non-verifiable terms   'Completed'
+FR-17   Subjective Language                'require'
+NFR-02  Subjective Language                'available'
+NFR-05  Subjective Language                'new'
+NFR-06  Ambiguous Adverbs and Adjectives   'back'
+NFR-07  Subjective Language                'personal'
+
+=== Original list: 30 FRs and 10 NFRs: 40 requirements, 14 findings, 0 errors
+FR-07   Ambiguous Adverbs and Adjectives   'every'
+FR-07   Subjective Language                'new'
+FR-12   Vague Pronoun                      'which'
+FR-13   Subjective Language                'Way'
+FR-13   Open-ended, non-verifiable terms   'Completed'
+FR-17   Negative Statement                 'not'
+FR-17   Subjective Language                'Way'
+FR-18   Subjective Language                'require'
+FR-19   Open-ended, non-verifiable terms   'Completed'
+FR-25   Subjective Language                'require'
+NFR-02  Subjective Language                'available'
+NFR-05  Subjective Language                'new'
+NFR-06  Ambiguous Adverbs and Adjectives   'back'
+NFR-07  Subjective Language                'personal'
+
+=== Revised list after corrective actions: 32 requirements, 7 findings, 0 errors
+FR-10   Subjective Language                'Way'
+FR-13   Open-ended, non-verifiable terms   'Completed'
+FR-17   Subjective Language                'require'
+NFR-02  Subjective Language                'available'
+NFR-05  Subjective Language                'new'
+NFR-06  Ambiguous Adverbs and Adjectives   'back'
+NFR-07  Subjective Language                'personal'

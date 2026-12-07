@@ -1,0 +1,65 @@
+FR-01  The system shall allow a customer or a technician to create an account with a unique email address.
+
+FR-02  The system shall allow a registered user to log in and log out.
+
+FR-03  The system shall allow a customer to edit their name, phone number and address.
+
+FR-04  The system shall allow a customer to browse the service categories.
+
+FR-05  The system shall allow a customer to create a service request with a category, description, address, date and an optional photo.
+
+FR-06  The system shall send a service request only to approved technicians of its category.
+
+FR-07  The system shall allow an approved technician to submit a quotation with a price for a service request.
+
+FR-08  The system shall allow a customer to view the quotations of their service request and compare them by price and technician rating.
+
+FR-09  The system shall allow a customer to accept one quotation for a service request, and shall create a booking with the status Booked from the accepted quotation.
+
+FR-10  The system shall allow the technician of a booking to set its status to On the Way, In Progress and Completed, in that order.
+
+FR-11  The system shall allow a customer to see the status of their booking.
+
+FR-12  The system shall allow a customer to cancel a booking only while its status is Booked.
+
+FR-13  The system shall allow a customer to pay the quotation price by bank card, through the Payment Gateway, after the booking is Completed.
+
+FR-14  The system shall allow a customer to rate the technician from 1 to 5 and write a review after a Completed booking.
+
+FR-15  The system shall notify the customer and the technician when a booking is created, cancelled or changes status.
+
+FR-16  The system shall allow a customer to send a complaint about a booking.
+
+FR-17  The system shall require a technician to select a service category and upload an identity document before approval.
+
+FR-18  The system shall allow an administrator to approve or reject a technician after checking the identity document.
+
+FR-19  The system shall allow an administrator to add, edit and remove service categories.
+
+FR-20  The system shall allow an administrator to suspend and reactivate user accounts, and shall block a suspended account from logging in.
+
+FR-21  The system shall allow an administrator to view and resolve complaints.
+
+FR-22  The system shall create a plumbing service request for the customer’s address, dated the day of the alert, when the customer’s leak sensor detects a leak.
+
+NFR-01  The system shall load each page within 3 seconds with 500 users at the same time.
+
+NFR-02  The system shall be available 99% of the time in each month.
+
+NFR-03  The system shall support 500 users at the same time.
+
+NFR-04  The system shall store passwords in hashed form and send all data over HTTPS.
+
+NFR-05  The system shall allow a new customer to create a service request within 3 minutes.
+
+NFR-06  The system shall back up the database once a day.
+
+NFR-07  The system shall handle personal data according to Egyptian Law No. 151 of 2020.
+
+NFR-08  The system shall run in Chrome, Edge and Firefox on phones and computers.
+
+NFR-09  The system shall provide its pages in Arabic and English.
+
+NFR-10  The system shall keep payment code in a separate module.
+
+NFR-11  The system shall exchange data with the Payment Gateway and the Leak Sensor Device in JSON format.

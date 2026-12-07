@@ -29,9 +29,10 @@ def vale(*args):
 
 def main():
     results, page, console = {}, [], [vale('--version')]
-    (HERE / 'vale_input').mkdir(exist_ok=True)
+    OUT = run_arta.OUT
+    (OUT / 'vale_input').mkdir(parents=True, exist_ok=True)
     for key, (label, requirements) in run_arta.sets().items():
-        name = f'vale_input/{key}.txt'
+        name = (OUT / 'vale_input' / f'{key}.txt').relative_to(HERE).as_posix()
         # one requirement per paragraph, so Vale's line number tells us which requirement it flagged
         lines = [f'{rid}  {text}' for rid, text in requirements]
         (HERE / name).write_text('\n\n'.join(lines) + '\n', encoding='utf-8')
@@ -59,9 +60,9 @@ def main():
         page.append(f"<tr><td>{len({f['req'] for f in shall})} requirements</td><td>TooWordy</td>"
                     f"<td>{html.escape(shall[0]['message'])}</td><td><mark>shall</mark>: {len(shall)} findings, "
                     'grouped here; each is listed in vale_console.txt</td></tr></table>')
-    (HERE / 'vale_results.json').write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding='utf-8')
-    (HERE / 'vale_console.txt').write_text('\n'.join(console), encoding='utf-8')
-    (HERE / 'vale_report.html').write_text(
+    (OUT / 'vale_results.json').write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding='utf-8')
+    (OUT / 'vale_console.txt').write_text('\n'.join(console), encoding='utf-8')
+    (OUT / 'vale_report.html').write_text(
         '<!doctype html><meta charset="utf-8"><title>Vale findings</title><style>body{font:14px Segoe UI,Arial;margin:24px}'
         'table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}'
         'th{background:#e8edf3}mark{background:#ffe45c}</style>'
