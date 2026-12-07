@@ -304,8 +304,9 @@ because a booking has at most one of each.
 
 ### 7.5 Putting it online
 
-It is prepared for Vercel but **not deployed yet**. Import the GitHub repository in Vercel and set
-**Root Directory** to `Generated App`. On Vercel, new data disappears when the server restarts; demo accounts come back.
+It is live at **https://hmsp-demo.vercel.app** (public: do not type real data). A push to GitHub does not update it;
+the owner of the Vercel account redeploys with `npx vercel deploy --prod` inside `Generated App`.
+On Vercel, new data disappears when the server restarts; demo accounts come back.
 
 ## 8. Smell detection and quality checks
 
@@ -376,7 +377,6 @@ After a requirement changes, also update the matrices, mapping table, diagrams a
 ## 10. What is not finished
 
 - [ ] Everyone knows which slides they present
-- [ ] App deployed online
 - [ ] Decide the two open points in section 8
 - [ ] Everyone has run the app and rehearsed the demo script
 - [ ] Arabic pages and daily backups (listed in the SRS as not built; only needed if the team wants them)

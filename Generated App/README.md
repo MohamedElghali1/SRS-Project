@@ -31,7 +31,7 @@ A card ending in `0002` is declined. "Simulate leak sensor" posts a plumbing req
 
 ## Put it on Vercel
 
-Either push the repository, import it in Vercel and set **Root Directory** to `Generated App`, or run this from this
+Live at https://hmsp-demo.vercel.app. Either push the repository, import it in Vercel and set **Root Directory** to `Generated App`, or run this from this
 folder:
 
 ```powershell
