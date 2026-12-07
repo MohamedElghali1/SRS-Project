@@ -10,3 +10,4 @@
 All generated files are in `Generated Diagrams/` and are black and white only.
 Made by the assistant with no team original: `09_sequence_complaint` (Figure 6), `10_sequence_admin` (Figure 7),
 `06_data_flow` (Figure 9), `07_activity` (Figure 10), `08_class` (Figure 11).
+`11_state_booking.drawio` is kept but left out of the SRS (team's instruction).

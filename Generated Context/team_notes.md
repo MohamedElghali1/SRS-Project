@@ -40,7 +40,7 @@ no cancellation penalty, 99.5% availability, 4-hour restore and 15-minute data l
 
 ## Diagrams
 
-Updated to the new baseline. SRS 1.8 (Table 9) traces each revised FR to its use case and figures.
+Updated to the new baseline. SRS 1.8 (Table 10) traces each revised FR to its use case and figures.
 Diagrams are black and white only (team's instruction).
 Added by the assistant (team should confirm): SMS Service and Time actors; the topic of Sequence Diagram 3
 (administrator reports and account suspension); blocking a suspended account as an alternate flow of Log In.
@@ -48,3 +48,6 @@ Added by the assistant (team should confirm): SMS Service and Time actors; the t
 ## Open work
 
 - Team review of the requirements and diagrams.
+- Course brief: `12th Project Requirements.pdf` (project root). Still missing from it: working UI/UX prototype,
+  PPT presentation, and the section 9 quality assurance report (needs a real ARTA / Smells run with screenshots).
+- Team Contributions (Conclusion) lists only requirement authorship; add the other work each member did.

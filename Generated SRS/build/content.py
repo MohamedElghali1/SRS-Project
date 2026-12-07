@@ -1,6 +1,9 @@
 # All the text of the SRS. Edit here, then run build.py.
 # DOC is the document from top to bottom. **double stars** make bold text.
 
+from pathlib import Path
+from xml.etree import ElementTree
+
 TITLE = ['Home Maintenance', 'Service Platform']
 HEADER = 'Home Maintenance Service Platform  |  Software Requirements Specification'
 ACADEMY = ['Arab Academy for Science, Technology & Maritime Transport',
@@ -235,6 +238,53 @@ assert [sum(r[3] == w for r in ORIGINAL) for w in (E, M, A)] == [23, 23, 23]
 assert set(NEW_ID) | set(MERGED) | set(REMOVED) == set(range(1, N0 + 1))
 PAIRS = {**{p: '1' for p in CONFLICT_PAIRS}, **{p: '1000' for p in OVERLAP_PAIRS}}
 
+# --- Actors x functions, taken from the use case diagram ------------------------
+ACTORS = ['Guest', 'Customer', 'Technician', 'Administrator', 'Payment Gateway', 'Email Service', 'SMS Service',
+          'Leak Sensor Device', 'Time']
+
+
+def _actor_links():
+    direct, includes = {}, []
+    path = Path(__file__).resolve().parents[2] / GD / '01_use_case.drawio'
+    for page in ElementTree.parse(path).getroot().findall('diagram'):
+        cells = {c.get('id'): c for c in page.iter('mxCell')}
+        name = {i: (c.get('value') or '').replace('<br>', ' ') for i, c in cells.items()}
+        for c in cells.values():
+            if c.get('edge') != '1':
+                continue
+            a, b, label = name[c.get('source')], name[c.get('target')], c.get('value') or ''
+            if 'include' in label:
+                includes.append((a, b))
+            elif 'extend' in label:
+                includes.append((b, a))
+            else:
+                direct.setdefault(b, set()).add(a)
+    indirect = {}
+    for _ in range(3):
+        for a, b in includes:
+            indirect.setdefault(b, set()).update(direct.get(a, set()) | indirect.get(a, set()))
+    return direct, indirect
+
+
+def _actor_rows():
+    direct, indirect = _actor_links()
+    rows = []
+    for i, (uc, _) in enumerate(TRACE, 1):
+        if uc.startswith('Applies'):
+            names = ['Log In']
+        else:
+            names = uc.replace(' (alternate flow)', '').split(', ')
+        assert all(n in direct or n in indirect for n in names), uc
+        used = set().union(*(direct.get(n, set()) for n in names))
+        via = set().union(*(indirect.get(n, set()) for n in names))
+        rows.append([fr(i), REVISED[i - 1][0]] + ['X' if a in used else 'i' if a in via else '' for a in ACTORS])
+    return rows
+
+
+ACTOR_HEADER = ['ID', 'Function', 'Guest', 'Customer', 'Technician', 'Admin', 'Payment Gateway', 'Email Service',
+                'SMS Service', 'Leak Sensor', 'Time']
+ACTOR_WIDTHS = [0.9, 3.2, 0.85, 1.15, 1.25, 0.95, 1.1, 0.95, 0.9, 0.95, 0.75]
+
 # --- The document -------------------------------------------------------------
 DOC = [
     ('cover',),
@@ -246,8 +296,9 @@ DOC = [
     ('p', '**Table 3:** Original interaction matrix'),
     ('p', '**Tables 4–6:** Conflict resolution, overlap audit and change mapping'),
     ('p', '**Table 7:** Revised interaction matrix'),
-    ('p', '**Table 8:** Updated functional requirements'),
-    ('p', '**Table 9:** Requirement-to-diagram traceability'),
+    ('p', '**Table 8:** Actor and system function interaction matrix'),
+    ('p', '**Table 9:** Updated functional requirements'),
+    ('p', '**Table 10:** Requirement-to-diagram traceability'),
     ('p', '**Figures 1–11:** Use case, context, sequence, state machine, data flow, activity and class diagrams'),
     ('break',),
 
@@ -274,6 +325,16 @@ DOC = [
           'cancellation penalties, selling spare parts or materials, in-app chat, live location tracking and building '
           'the leak sensor hardware. The Payment Gateway, Email Service, SMS Service and Leak Sensor Device are external '
           'systems used by the platform.'),
+    ('sub', 'Main Features'),
+    ('table', ['Feature', 'What it provides'], [
+        ['Accounts and verification', 'Registration with one-time codes, login, password reset and identity checks for technicians.'],
+        ['Service requests', 'A customer describes the work, with photos, and the system sends it to matching technicians.'],
+        ['Quotations and bookings', 'Technicians quote, the customer compares and accepts, and both follow the booking status.'],
+        ['Payments', 'Payment in EGP by card or mobile wallet, receipts, commission and weekly technician payouts.'],
+        ['Reviews and complaints', 'Approved ratings and reviews, and complaints that administrators resolve.'],
+        ['Administration', 'Management of users and service categories, monitoring and reports.'],
+        ['Leak detection (optional)', 'A leak sensor raises a plumbing service request automatically.'],
+    ], [3, 7]),
     ('sub', 'Goals'),
     ('p', 'Help customers find a trusted technician near them at a clear price; give technicians a steady source of bookings '
           'in their area; protect personal data in line with Egyptian Law No. 151 of 2020; and give the platform owner '
@@ -286,7 +347,6 @@ DOC = [
     ('p', 'Every requirement uses “shall” and the terms in the glossary below. The original baseline is numbered FR-01 '
           'to FR-69, with an actor and an author for each requirement. The revised baseline is numbered FR-01 to FR-45. '
           'Sections 1.1 to 1.4 use original IDs; section 1.5 onwards uses revised IDs.'),
-    ('break',),
     ('sub', 'Glossary'),
     ('table', ['Term', 'Meaning'], [
         ['Guest', 'A visitor without an account.'],
@@ -324,6 +384,14 @@ DOC = [
          'Manage user and administrator accounts, verify technicians, manage service categories, monitor bookings, handle complaints, approve reviews, view reports.',
          'Cannot create service requests or quotations for other users.'],
     ], [2, 2.5, 4, 2.8]),
+    ('sub', 'Needs and Expectations'),
+    ('table', ['End-user', 'Needs and expectations'], [
+        ['Guest', 'To see which services are offered before registering, and to register quickly.'],
+        ['Customer', 'A trusted technician at a clear price, to know the status of the work, to pay safely and to be heard when something goes wrong.'],
+        ['Technician', 'Requests that match their skills, area and time, payment on a predictable day and protection from unfair complaints.'],
+        ['Administrator', 'One place to verify, monitor and resolve, with a record of every action.'],
+    ], [2, 8]),
+    ('break',),
     ('sub', 'Actor Relationships'),
     ('table', ['Actors', 'Relationship', 'Description'], [
         ['Customer, Technician, Administrator', 'Shared functions',
@@ -395,6 +463,16 @@ DOC = [
           'requirements are then renumbered in order. Matching only free technicians in the area avoids quotations that '
           'could never be fulfilled, and the cancellation limit protects technicians who are already on their way.'),
     ('break',),
+    ('sub', 'Inconsistent requirements'),
+    ('p', 'Some requirements did not contradict each other but used different words, data or actors for the same thing.'),
+    ('table', ['Original IDs', 'Inconsistency', 'Correction'], [
+        ['FR-07 / FR-27', 'A booking is marked “finished” in one and “Completed” in the other.', 'Only the status Completed is used.'],
+        ['FR-02 / FR-35', 'A service request has a preferred date in one and a date and time window in the other.', 'Both the date and the time window are required.'],
+        ['FR-03 / FR-52', 'Payment follows the Completed status, although the customer still has 48 hours to dispute it.', 'Payment follows confirmation, or 48 hours without a dispute.'],
+        ['FR-30 / FR-68', 'Categories are browsed by a customer in one and a guest in the other.', 'Guests and customers can both browse.'],
+        ['FR-60', 'The actor is “a user”, although only customers and technicians send complaints.', 'The actor is a customer or a technician.'],
+    ], [1.6, 4.6, 3.8]),
+    ('break',),
 
     ('h3', '1.4.2 Overlap Audit'),
     ('caption', 'Table 5. Overlap and dependency resolutions'),
@@ -436,9 +514,19 @@ DOC = [
     ('p', 'Audit result: 990 unique requirement pairs reviewed by functional responsibility.'),
     ('break',),
 
+    ('h3', '1.5.1 Actors and System Functions'),
+    ('p', 'X = the actor is linked to the function in the use case diagram. i = the actor takes part through an '
+          '«include» or «extend» relationship. FR-10 and FR-18 apply wherever a user logs in.'),
+    ('caption', 'Table 8. Actor and system function interaction matrix'),
+    ('table', ACTOR_HEADER, _actor_rows()[:23], ACTOR_WIDTHS, 'TableSmall'),
+    ('break',),
+    ('caption', 'Table 8 (continued). FR-24 to FR-45'),
+    ('table', ACTOR_HEADER, _actor_rows()[23:], ACTOR_WIDTHS, 'TableSmall'),
+    ('break',),
+
     ('h1', '1.6 Updated Functional Requirements'),
     ('p', 'Final functional baseline: 45 requirements, consolidated from the 69 original requirements.'),
-    ('caption', 'Table 8. Updated functional requirements'),
+    ('caption', 'Table 9. Updated functional requirements'),
     ('table', ['ID', 'Requirement', 'Revised description', 'Actor'],
      [[fr(i), n, d, a] for i, (n, d, a) in enumerate(REVISED, 1)], [0.9, 2.4, 6.4, 1.7]),
 
@@ -477,7 +565,7 @@ DOC = [
     ('figure', 10, 'Figure 11. Home Maintenance Service Platform - Class Diagram'),
     ('section', 'portrait'),
     ('h1', '1.8 Requirement Traceability'),
-    ('caption', 'Table 9. Revised requirements and the diagrams that show them'),
+    ('caption', 'Table 10. Revised requirements and the diagrams that show them'),
     ('table', ['ID', 'Requirement', 'Use case', 'Figures'],
      [[fr(i), REVISED[i - 1][0], uc, figs] for i, (uc, figs) in enumerate(TRACE, 1)], [1, 3.6, 3.8, 1.4], 'TableSmall'),
     ('break',),
@@ -488,6 +576,12 @@ DOC = [
           'requirements are stated as 15 testable targets. The original interaction matrix, the resolution tables and '
           'the mapping table record every change, and the revised matrix shows no remaining conflict or overlap. The '
           'diagrams give complementary behavioral, structural, data and contextual views of the platform.'),
+    ('sub', 'Team Contributions'),
+    ('p', 'Original functional requirements written by each member, before the group combined them.'),
+    ('table', ['Member', 'Count', 'Original requirement IDs'], [
+        [name, str(sum(r[3] == w for r in ORIGINAL)), ', '.join(str(i) for i, r in enumerate(ORIGINAL, 1) if r[3] == w)]
+        for name, w in (('MohamedElghali Elrasheed', E), ('Mohamed Mustafa', M), ('Ali Esam', A))
+    ], [3, 1, 6]),
     ('sub', 'Source materials and modeling notes'),
     ('p', 'Requirements, stakeholders and end-users come from the group’s SRS draft (version 1.3) and a later review of it. Diagram notation follows '
           'the section material of the course for each diagram type. FR-10 (role access) applies to every use case, so it '
