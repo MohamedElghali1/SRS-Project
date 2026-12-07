@@ -53,7 +53,8 @@ Text: `Generated SRS/v4/build/content.py`; diagrams: `Generated Diagrams/v4/`. I
 above. The document follows the lecturer's five chapters (Introduction, System Analysis, System Design, Implementation and
 Testing, Conclusion), with a 3-4 line description after each diagram and the main sequence both full and divided.
 The Django showcase of the 22 requirements is `Generated App/` (see its README; no security, for
-Vercel). Chapter 4.1 describes it with screenshots (`Generated SRS/v4/build/shots.py` retakes them). v3, the presentation and the
+Vercel). Chapter 4.1 describes it with screenshots (`Generated SRS/v4/build/shots.py` retakes them). The v4 deck follows the lecturer's slide order
+(`Generated Presentation/v4/record_demo.py`, then `build_deck_v4.py`). v3, the old deck and the
 prototypes still describe 45. Wording fixes and tool verdicts: `Generated SRS/v4/build/extra.py`. After a requirement
 change, run `run_arta.py v4` and `run_vale.py v4` (results in `Generated QA/v4/`) and retake the two `*_report.png`.
 
