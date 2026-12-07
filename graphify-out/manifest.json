@@ -1,0 +1,80 @@
+{
+  "CLAUDE.md": {
+    "mtime": 1796642424.339395,
+    "seen": 1796642891.395094,
+    "ast_hash": "b28921ce8c4a2fba0836bb241502d363",
+    "semantic_hash": "b28921ce8c4a2fba0836bb241502d363"
+  },
+  "Generated Context/Fitness_Platform_Final_SRS.md": {
+    "mtime": 1796642368.723589,
+    "seen": 1796642891.3951085,
+    "ast_hash": "8183121c440c09baa8e309856d2f5766",
+    "semantic_hash": "8183121c440c09baa8e309856d2f5766"
+  },
+  "Generated Context/HMSP_SRS_v1.3.md": {
+    "mtime": 1796642356.9122317,
+    "seen": 1796642891.3951154,
+    "ast_hash": "173fb6c83683cddfffb3ce5d34147eb1",
+    "semantic_hash": "173fb6c83683cddfffb3ce5d34147eb1"
+  },
+  "Generated Context/section_activity_diagram.md": {
+    "mtime": 1796642404.5163314,
+    "seen": 1796642891.3951197,
+    "ast_hash": "dfe3865b7489481d3551e0b9a11f352a",
+    "semantic_hash": "dfe3865b7489481d3551e0b9a11f352a"
+  },
+  "Generated Context/section_class_diagram.md": {
+    "mtime": 1796642409.8502705,
+    "seen": 1796642891.3951235,
+    "ast_hash": "394ca5478a53d9755574349e87f44cee",
+    "semantic_hash": "394ca5478a53d9755574349e87f44cee"
+  },
+  "Generated Context/section_context_diagram.md": {
+    "mtime": 1796642380.8930554,
+    "seen": 1796642891.3951266,
+    "ast_hash": "91a560316fb304e1a28d6ae78f7a42bd",
+    "semantic_hash": "91a560316fb304e1a28d6ae78f7a42bd"
+  },
+  "Generated Context/section_data_flow_diagram.md": {
+    "mtime": 1796642400.0146358,
+    "seen": 1796642891.3951302,
+    "ast_hash": "0d040fc7fd5588f11e22c325f184ee4a",
+    "semantic_hash": "0d040fc7fd5588f11e22c325f184ee4a"
+  },
+  "Generated Context/section_requirements_engineering.md": {
+    "mtime": 1796642375.232467,
+    "seen": 1796642891.3951333,
+    "ast_hash": "c98bcfa6df574900ed6ead860c6fe63c",
+    "semantic_hash": "c98bcfa6df574900ed6ead860c6fe63c"
+  },
+  "Generated Context/section_sequence_diagram.md": {
+    "mtime": 1796642390.721331,
+    "seen": 1796642891.3951368,
+    "ast_hash": "78a05268b35aab2b997826c32bce597b",
+    "semantic_hash": "78a05268b35aab2b997826c32bce597b"
+  },
+  "Generated Context/section_state_machine_diagram.md": {
+    "mtime": 1796642395.640284,
+    "seen": 1796642891.3951402,
+    "ast_hash": "7a610d4775f0ebe72145c1e7fbf21056",
+    "semantic_hash": "7a610d4775f0ebe72145c1e7fbf21056"
+  },
+  "Generated Context/section_use_case_diagram.md": {
+    "mtime": 1796642385.5994933,
+    "seen": 1796642891.3951435,
+    "ast_hash": "da6535f25062046154d8e5c26d4e5550",
+    "semantic_hash": "da6535f25062046154d8e5c26d4e5550"
+  },
+  "Generated Context/team_diagrams.md": {
+    "mtime": 1796642364.0802405,
+    "seen": 1796642891.395147,
+    "ast_hash": "62fa2709d26b441e6d023225d58e3e84",
+    "semantic_hash": "62fa2709d26b441e6d023225d58e3e84"
+  },
+  "Generated Context/team_notes.md": {
+    "mtime": 1796642360.3940313,
+    "seen": 1796642891.3951502,
+    "ast_hash": "4abdf3307137ed735047f3ea5e7f1c92",
+    "semantic_hash": "4abdf3307137ed735047f3ea5e7f1c92"
+  }
+}
