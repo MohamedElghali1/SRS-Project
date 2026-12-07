@@ -1,0 +1,119 @@
+FR-01  The system shall allow a registered user to log in with their credentials and to log out.
+
+FR-02  The system shall allow a customer to create a service request with a category, description, address, preferred date and time window.
+
+FR-03  The system shall allow a customer to pay for a booking in Egyptian pounds (EGP), by bank card or mobile wallet through the Payment Gateway, only after the customer confirms completion or 48 hours pass without a dispute.
+
+FR-04  The system shall allow a customer or a technician to edit their profile information, and a customer to add, edit and delete saved addresses.
+
+FR-05  The system shall allow a customer to accept one quotation for a service request, which creates a booking.
+
+FR-06  The system shall set a new booking to Booked, allow its technician to set it to On the Way, In Progress or Completed, and set it to Cancelled when it is cancelled.
+
+FR-07  The system shall allow a guest to register as a Customer or a Technician, and activate the account only after checking that the email and phone number are unique and verifying both with a one-time code.
+
+FR-08  The system shall allow a customer or a technician to cancel a booking only before its status becomes On the Way, and require a technician to give a reason.
+
+FR-09  The system shall allow a technician to select and edit the service categories they offer.
+
+FR-10  The system shall limit each user to the pages and actions allowed for their role.
+
+FR-11  The system shall notify the affected user, in the platform and by email, as soon as any of these happens: a new service request or quotation, an accepted or unsuccessful quotation, a booking status change or cancellation, a payment or payout, a verification, review or complaint decision, or an account suspension.
+
+FR-12  The system shall allow a customer to view all quotations for their service request, sorted by price, and to compare them by price and technician rating.
+
+FR-13  The system shall allow the customer of a Completed booking to rate and review its technician once.
+
+FR-14  The system shall require a technician to upload an identity document for verification before they can receive service requests.
+
+FR-15  The system shall send each service request only to approved, non-suspended technicians who offer its category, serve the customer’s area and are available in the preferred time window.
+
+FR-16  The system shall allow a customer to view the current status of their booking.
+
+FR-17  The system shall allow a customer to attach photos to a service request.
+
+FR-18  The system shall block a suspended account from logging in and show the reason.
+
+FR-19  The system shall allow a registered user to reset a forgotten password using a link sent by email.
+
+FR-20  The system shall allow a customer or a technician to send a complaint about one of their own bookings.
+
+FR-21  The system shall allow a guest to view the landing page, and guests and customers to browse all service categories.
+
+FR-22  The system shall allow an approved technician to submit one quotation, with a price, an estimated arrival time and notes, for a service request sent to them.
+
+FR-23  The system shall allow a technician to withdraw their quotation before the customer accepts it.
+
+FR-24  The system shall expire a quotation that is not accepted within 48 hours of its submission.
+
+FR-25  The system shall allow a technician to set the areas they serve and the time windows in which they are available.
+
+FR-26  The system shall record the payment status of each booking as Pending, Paid or Failed.
+
+FR-27  The system shall issue a receipt to the customer for each successful payment, showing the booking, amount, date and payment method.
+
+FR-28  The system shall deduct the platform commission, at the percentage set by an administrator, from each payment.
+
+FR-29  The system shall transfer each technician’s earnings, after commission, to their bank account or mobile wallet once a week.
+
+FR-30  The system shall allow a technician to view their earnings, commission deductions and payouts.
+
+FR-31  The system shall allow a technician to view the published reviews and ratings they received.
+
+FR-32  The system shall reopen the service request and send it to matching technicians when the technician cancels the booking, and close it when the customer cancels.
+
+FR-33  The system shall allow a registered user to view their notifications in the platform.
+
+FR-34  The system shall allow a customer to confirm or dispute a Completed booking within 48 hours, and handle a dispute as a complaint that holds the payment until an administrator decides.
+
+FR-35  The system shall allow an administrator to approve or reject a technician after reviewing the identity document, giving a reason for a rejection.
+
+FR-36  The system shall allow an administrator to view, suspend and reactivate user accounts, recording the reason for a suspension; a suspension cancels the user’s open service requests and bookings and notifies the other party.
+
+FR-37  The system shall allow only an existing administrator to create an administrator account.
+
+FR-38  The system shall allow an administrator to add, edit and remove service categories.
+
+FR-39  The system shall allow an administrator to monitor bookings and view reports on service requests, bookings, payments, commission revenue and complaints.
+
+FR-40  The system shall allow an administrator to review each Open complaint, record a decision and mark it Resolved.
+
+FR-41  The system shall allow a customer or a technician to view the status and decision of each complaint they sent.
+
+FR-42  The system shall publish a review only after an administrator approves it, within 48 hours of submission, and require a recorded reason for each rejection.
+
+FR-43  The system shall allow a customer or a technician to delete their account when they have no open or unpaid booking.
+
+FR-44  The system shall allow a registered user to download a copy of their personal data.
+
+FR-45  The system shall, when a customer’s leak sensor confirms a leak, create a plumbing service request for the saved address and the earliest time window, send it to matching technicians and notify the customer.
+
+NFR-01  The system shall load 95% of pages in under 3 seconds with 500 users using it at the same time.
+
+NFR-02  The system shall store all passwords in hashed form and use HTTPS for all pages and data transfer.
+
+NFR-03  The system shall show a user’s personal data only to that user and administrators, except the name, phone number and address the booked technician needs for a booking.
+
+NFR-04  The system shall be available at least 99.5% of the time each month.
+
+NFR-05  The system shall back up the database every day and its transaction log every 15 minutes, so that after a failure it is restored within 4 hours with at most 15 minutes of data lost.
+
+NFR-06  The system shall support at least 500 users using it at the same time.
+
+NFR-07  The system shall allow at least 9 of 10 new customers to create a service request in under 3 minutes without help.
+
+NFR-08  The system shall support Arabic, with a right-to-left layout, and English, and shall show all prices in Egyptian pounds (EGP).
+
+NFR-09  The system shall work on the latest two versions of Chrome, Edge, Firefox and Safari, on screens at least 360 pixels wide.
+
+NFR-10  The system shall be built in separate modules so that a new payment method can be added by changing only the payment module.
+
+NFR-11  The system shall encrypt stored identity documents and allow only administrators to open them.
+
+NFR-12  The system shall delete the identity document and personal data of a deleted account within 30 days, keeping payment records for 5 years.
+
+NFR-13  The system shall log every administrator action with the administrator, time and reason, and keep the log for at least 1 year.
+
+NFR-14  The system shall accept at most 5 photos per service request (JPEG or PNG, 5 MB each) and one identity document per technician (JPEG, PNG or PDF, 5 MB).
+
+NFR-15  The system shall require passwords of at least 8 characters with letters and digits, and lock an account for 15 minutes after 5 failed logins.

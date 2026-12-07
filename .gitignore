@@ -1,0 +1,5 @@
+# downloaded tools, not ours to publish
+Generated QA/.venv/
+Generated QA/arta/
+Generated QA/vale/
+__pycache__/
