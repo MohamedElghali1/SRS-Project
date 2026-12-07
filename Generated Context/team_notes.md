@@ -9,28 +9,42 @@ Source: `Pre-finished SRS/notes.txt`
 
 | Note | Closed by |
 |---|---|
-| Actors relationship | Actor Relationships table in the SRS, plus actor generalization in Figure 1 (Registered User generalizes Customer, Technician, Administrator) |
+| Actors relationship | Actor Relationships table in the SRS, plus Figure 1, where Administrator, Customer and Technician each link to the shared account use cases (no Registered User actor, team's instruction) |
 | Solution for conflicts and overlaps | SRS 1.4 |
-| New functional requirements | SRS 1.6 |
+| New functional requirements | SRS 1.1 and 1.6 |
 | Interaction matrix after | SRS 1.5 |
 
-## Resolution decisions
+## Baseline
+
+Original: FR-01 to FR-69, 23 per member (equal before the matrix; no authors after it).
+Revised: FR-01 to FR-45 (7 conflicting removed, 17 overlapping merged). NFR-01 to NFR-15.
+The data lives in `Generated SRS/build/content.py`; revised IDs and the mapping table are computed from it.
+
+## Conflict decisions (original IDs)
 
 | Pair | Decision |
 |---|---|
-| FR-03 / FR-24 | Pay only after Completed. FR-24 removed. |
-| FR-06 / FR-20 | Only approved technicians in the area who are free. FR-06 removed. |
-| FR-09 / FR-17 | Cancel allowed until On the Way. FR-17 removed. |
+| FR-03 / FR-24 | Pay after completion. FR-24 removed. |
+| FR-06 / FR-20 | Only approved, non-suspended, available technicians in the area. FR-06 removed. |
+| FR-09 / FR-17 | Cancel only before On the Way. FR-17 removed. |
 | FR-12 / FR-19 | Immediate notification per event. FR-19 removed. |
-| FR-04+14, FR-07+27, FR-08+18, FR-10+23, FR-13+26 | Merged under the lower ID. |
-| FR-21 / FR-27 | Kept separate: technician writes status, customer reads it. |
+| FR-37 / FR-38 | Online payment only, no cash. FR-38 removed. |
+| FR-46 / FR-47 | Reopen if the technician cancels, close if the customer cancels. FR-47 removed. |
+| FR-61 / FR-62 | Reviews need approval within 48 hours, rejections need a reason. FR-62 removed. |
 
-Numbering rule: a conflict keeps the winning requirement, an overlap is merged under the lower ID, then renumber in order. Result: notifications = revised FR-11, which matches the reference inside the team's leak sensor state diagram.
+## Choices made by the assistant (team should confirm)
 
-## Gaps found in v1.3 and added to the revised baseline (team should confirm)
+48-hour quotation expiry and completion dispute window, weekly payouts, card and mobile wallet only,
+no cancellation penalty, 99.5% availability, 4-hour restore and 15-minute data loss, 30-day deletion and
+5-year payment records, password and upload limits.
 
-The project overview and end-user table promise these, but no requirement covered them:
-submit quotation, service areas and availability, earnings and reviews, verify technician,
-manage user accounts, manage categories, handle complaints, approve review, view reports,
-and the leak sensor request (drawn in the team's state diagram, absent from v1.3).
-Revised baseline: 21 consolidated + 10 added = 31.
+## Diagrams
+
+Updated to the new baseline. SRS 1.8 (Table 9) traces each revised FR to its use case and figures.
+Diagrams are black and white only (team's instruction).
+Added by the assistant (team should confirm): SMS Service and Time actors; the topic of Sequence Diagram 3
+(administrator reports and account suspension); blocking a suspended account as an alternate flow of Log In.
+
+## Open work
+
+- Team review of the requirements and diagrams.

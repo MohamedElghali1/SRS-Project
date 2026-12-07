@@ -29,7 +29,7 @@ Knowledge graph: `graphify-out/` (`graphify query "<question>"`).
 - Follow the sample's section order; fill what it left unfinished (context diagram, DFD).
 - Diagrams follow the course slide notation. Use the team's own labels where they exist.
 - Terms: Guest, Customer, Technician, Administrator, Registered User, Booking, Quotation, Service Request.
-- Requirements use "shall". Revised IDs are FR-01 to FR-31.
+- Requirements use "shall". Original IDs are FR-01 to FR-69, revised IDs FR-01 to FR-45.
 - A change to requirements must be carried into the matrices, mapping table and diagrams.
 
 ## Rebuild

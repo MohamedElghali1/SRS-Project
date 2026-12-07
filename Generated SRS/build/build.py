@@ -36,15 +36,15 @@ PAGE = '''<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{{mar
 var b=s.getBoundingClientRect(),w=0,h=0;s.querySelectorAll('path,rect,ellipse,text,foreignObject div div div').forEach(function(e){{var r=e.getBoundingClientRect();if(r.width&&r.width<3500){{w=Math.max(w,r.right-b.left);h=Math.max(h,r.bottom-b.top);}}}});document.title='SIZE:'+Math.ceil(w+b.left+12)+'x'+Math.ceil(h+b.top+12);}},4000);</script></body></html>'''
 
 
-def render(drawio):
+def render(drawio, tab=0):
     """PNG (2x) of a .drawio file, using draw.io's own viewer. Skipped when the PNG is already newer."""
-    out = PNG_DIR / (drawio.stem + '.png')
+    out = PNG_DIR / (drawio.stem + (f'_p{tab + 1}' if tab else '') + '.png')
     if out.exists() and out.stat().st_mtime > drawio.stat().st_mtime:
         return out
     edge = next((p for p in EDGE_PATHS if os.path.exists(p)), None)
     if not edge:
         sys.exit('Microsoft Edge not found.')
-    data = html.escape(json.dumps({'xml': drawio.read_text(encoding='utf-8'), 'nav': False, 'resize': True, 'zoom': 1,
+    data = html.escape(json.dumps({'xml': drawio.read_text(encoding='utf-8'), 'page': tab, 'nav': False, 'resize': True, 'zoom': 1,
                                    'border': 12, 'toolbar': None, 'highlight': 'none', 'lightbox': False,
                                    'check-visible-state': False}), quote=True)
     tmp = Path(tempfile.mkdtemp())
@@ -146,9 +146,11 @@ class Docx:
         self.grid(widths, [head] + body)
         self.para('', 'Gap')
 
-    def matrix(self, n, pairs):
-        w = self.width // (n + 1)
-        widths = [w] * (n + 1)
+    def matrix(self, n, pairs, row_ids=None, col_ids=None):
+        """Interaction matrix, or the part of it given by row_ids x col_ids."""
+        row_ids, col_ids = row_ids or range(1, n + 1), col_ids or range(1, n + 1)
+        w = self.width // (len(col_ids) + 1)
+        widths = [w] * (len(col_ids) + 1)
 
         def row(cells):
             return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + ''.join(cells) + '</w:tr>'
@@ -156,10 +158,10 @@ class Docx:
         def box(text, **kw):
             return self.cell(text, w, 'Matrix', jc='center', **kw)
 
-        rows = [row([box('', shade=True)] + [box(str(i), shade=True, bold=True) for i in range(1, n + 1)])]
-        for i in range(1, n + 1):
+        rows = [row([box('', shade=True)] + [box(str(i), shade=True, bold=True) for i in col_ids])]
+        for i in row_ids:
             cells = [box(str(i), shade=True, bold=True)]
-            for j in range(1, n + 1):
+            for j in col_ids:
                 value = '—' if i == j else pairs.get((i, j), pairs.get((j, i), '0'))
                 cells.append(box(value, bold=value != '0'))
             rows.append(row(cells))
@@ -292,12 +294,12 @@ def build_docx(pngs):
         elif kind == 'figure':
             index, caption = args[0], args[1]
             reserve = args[2] if len(args) > 2 else 1.15  # inches taken by headings and caption
-            _, source = C.DIAGRAMS[index]
+            source = C.DIAGRAMS[index][1]
             d.para(d.picture(pngs[index], d.width * 635, int(d.height * 635 - reserve * 914400),
                              C.REPO + quote(source), caption), 'Figure', keep=True)
             d.para(d.run(caption), 'Caption')
         elif kind == 'links':
-            for text, source in C.DIAGRAMS:
+            for source, text in {s: t.split(', part')[0] for t, s, *_ in C.DIAGRAMS}.items():
                 rid = d.rel('hyperlink', C.REPO + quote(source), True)
                 d.para(f'<w:hyperlink r:id="{rid}">{d.run(text, style="Hyperlink")}</w:hyperlink>', after=40)
         elif kind == 'section':
@@ -381,5 +383,5 @@ def finish_with_word():
 
 
 if __name__ == '__main__':
-    build_docx([render(ROOT / source) for _, source in C.DIAGRAMS])
+    build_docx([render(ROOT / source, *tab) for _, source, *tab in C.DIAGRAMS])
     finish_with_word()
