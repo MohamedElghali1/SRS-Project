@@ -192,26 +192,22 @@ vale_input\original.txt:167:20:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:1:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:3:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:5:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:5:91:write-good.Adverbs:'only' can weaken meaning
-vale_input\corrected.txt:5:113:write-good.Passive:'is Completed' may be passive voice
-vale_input\corrected.txt:5:131:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:5:148:write-good.Adverbs:'only' can weaken meaning
 vale_input\corrected.txt:7:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:9:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:9:115:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:9:93:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:11:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:13:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:13:107:write-good.Adverbs:'only' can weaken meaning
 vale_input\corrected.txt:15:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:15:62:write-good.Adverbs:'only' can weaken meaning
-vale_input\corrected.txt:15:84:write-good.Passive:'is Confirmed' may be passive voice
-vale_input\corrected.txt:15:102:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:15:78:write-good.Adverbs:'only' can weaken meaning
 vale_input\corrected.txt:17:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:19:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:19:50:write-good.Adverbs:'only' can weaken meaning
 vale_input\corrected.txt:21:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:23:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:25:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:25:101:write-good.Passive:'is Completed' may be passive voice
 vale_input\corrected.txt:27:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:27:140:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:29:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:29:51:write-good.Adverbs:'only' can weaken meaning
 vale_input\corrected.txt:31:19:write-good.TooWordy:'shall' is wordy or unneeded
@@ -228,21 +224,44 @@ vale_input\corrected.txt:51:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:53:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:55:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:57:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:57:65:write-good.Adverbs:'only' can weaken meaning
 vale_input\corrected.txt:59:19:write-good.TooWordy:'shall' is wordy or unneeded
 vale_input\corrected.txt:61:19:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:63:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:65:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:65:42:write-good.Adverbs:'only' can weaken meaning
-vale_input\corrected.txt:67:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:67:54:write-good.Adverbs:'only' can weaken meaning
-vale_input\corrected.txt:69:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:71:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:73:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:75:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:77:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:79:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:81:20:write-good.TooWordy:'shall' is wordy or unneeded
-vale_input\corrected.txt:81:26:write-good.Passive:'be built' may be passive voice
-vale_input\corrected.txt:81:144:write-good.Adverbs:'only' can weaken meaning
-vale_input\corrected.txt:83:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:63:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:65:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:67:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:69:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:71:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:71:162:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:73:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:73:31:write-good.Adverbs:'only' can weaken meaning
+vale_input\corrected.txt:75:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:77:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:79:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:81:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:83:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:83:42:write-good.Adverbs:'only' can weaken meaning
+vale_input\corrected.txt:85:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:87:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:89:19:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:91:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:93:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:95:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:95:54:write-good.Adverbs:'only' can weaken meaning
+vale_input\corrected.txt:97:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:99:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:99:136:write-good.Passive:'is restored' may be passive voice
+vale_input\corrected.txt:101:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:103:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:105:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:105:88:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:107:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:109:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:109:26:write-good.Passive:'be built' may be passive voice
+vale_input\corrected.txt:109:88:write-good.Passive:'be added' may be passive voice
+vale_input\corrected.txt:109:109:write-good.Adverbs:'only' can weaken meaning
+vale_input\corrected.txt:111:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:111:70:write-good.Adverbs:'only' can weaken meaning
+vale_input\corrected.txt:113:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:115:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:117:20:write-good.TooWordy:'shall' is wordy or unneeded
+vale_input\corrected.txt:119:20:write-good.TooWordy:'shall' is wordy or unneeded

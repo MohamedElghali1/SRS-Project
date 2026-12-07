@@ -121,13 +121,14 @@ def literals(path, *names):
 
 
 def sets():
-    v1 = load('content_v1', ROOT / 'Generated SRS' / 'build' / 'content.py')
-    revised, nfr_revised = literals(ROOT / 'Generated SRS' / 'v2' / 'build' / 'content.py', 'REVISED', 'NFR_REVISED')
+    srs = load('content_team', ROOT / 'Generated SRS' / 'build' / 'content.py')
+    fixes, = literals(ROOT / 'Generated SRS' / 'v3' / 'build' / 'extra.py', 'FIXES')
     fr = lambda rows: [(f'FR-{i:02d}', r[1]) for i, r in enumerate(rows, 1)]
-    nfr = lambda rows: [(f'NFR-{i:02d}', r[1]) for i, r in enumerate(rows, 1)]
-    return {'baseline': ('Baseline submitted to QA: 31 FRs and 10 NFRs', fr(v1.REVISED) + nfr(v1.NFR)),
-            'original': ('Original list: 30 FRs and 10 NFRs', fr(v1.ORIGINAL) + nfr(v1.NFR)),
-            'corrected': ('After corrective actions: 31 FRs and 11 NFRs', fr(revised) + nfr(nfr_revised))}
+    nfr = [(f'NFR-{i:02d}', r[1]) for i, r in enumerate(srs.NFR, 1)]
+    revised = fr(srs.REVISED) + nfr
+    return {'baseline': ('Revised list: 45 FRs and 15 NFRs', revised),
+            'original': ('Original list: 69 FRs and 15 NFRs', fr(srs.ORIGINAL) + nfr),
+            'corrected': ('Revised list after corrective actions', [(i, fixes.get(i, t)) for i, t in revised])}
 
 
 def main():

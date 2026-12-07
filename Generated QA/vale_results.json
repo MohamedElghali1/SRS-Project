@@ -1,6 +1,6 @@
 {
  "baseline": {
-  "label": "Baseline submitted to QA: 31 FRs and 10 NFRs",
+  "label": "Revised list: 45 FRs and 15 NFRs",
   "analysed": 60,
   "findings": [
    {
@@ -699,7 +699,7 @@
   ]
  },
  "original": {
-  "label": "Original list: 30 FRs and 10 NFRs",
+  "label": "Original list: 69 FRs and 15 NFRs",
   "analysed": 84,
   "findings": [
    {
@@ -1668,8 +1668,8 @@
   ]
  },
  "corrected": {
-  "label": "After corrective actions: 31 FRs and 11 NFRs",
-  "analysed": 42,
+  "label": "Revised list after corrective actions",
+  "analysed": 60,
   "findings": [
    {
     "req": "FR-01",
@@ -1704,26 +1704,8 @@
     "word": "only",
     "message": "'only' can weaken meaning",
     "severity": "warning",
-    "start": 90,
-    "stop": 94
-   },
-   {
-    "req": "FR-03",
-    "rule": "Passive",
-    "word": "is Completed",
-    "message": "'is Completed' may be passive voice",
-    "severity": "warning",
-    "start": 112,
-    "stop": 124
-   },
-   {
-    "req": "FR-03",
-    "rule": "TooWordy",
-    "word": "shall",
-    "message": "'shall' is wordy or unneeded",
-    "severity": "warning",
-    "start": 130,
-    "stop": 135
+    "start": 147,
+    "stop": 151
    },
    {
     "req": "FR-04",
@@ -1749,8 +1731,8 @@
     "word": "shall",
     "message": "'shall' is wordy or unneeded",
     "severity": "warning",
-    "start": 114,
-    "stop": 119
+    "start": 92,
+    "stop": 97
    },
    {
     "req": "FR-06",
@@ -1771,6 +1753,15 @@
     "stop": 23
    },
    {
+    "req": "FR-07",
+    "rule": "Adverbs",
+    "word": "only",
+    "message": "'only' can weaken meaning",
+    "severity": "warning",
+    "start": 106,
+    "stop": 110
+   },
+   {
     "req": "FR-08",
     "rule": "TooWordy",
     "word": "shall",
@@ -1785,26 +1776,8 @@
     "word": "only",
     "message": "'only' can weaken meaning",
     "severity": "warning",
-    "start": 61,
-    "stop": 65
-   },
-   {
-    "req": "FR-08",
-    "rule": "Passive",
-    "word": "is Confirmed",
-    "message": "'is Confirmed' may be passive voice",
-    "severity": "warning",
-    "start": 83,
-    "stop": 95
-   },
-   {
-    "req": "FR-08",
-    "rule": "TooWordy",
-    "word": "shall",
-    "message": "'shall' is wordy or unneeded",
-    "severity": "warning",
-    "start": 101,
-    "stop": 106
+    "start": 77,
+    "stop": 81
    },
    {
     "req": "FR-09",
@@ -1823,15 +1796,6 @@
     "severity": "warning",
     "start": 18,
     "stop": 23
-   },
-   {
-    "req": "FR-10",
-    "rule": "Adverbs",
-    "word": "only",
-    "message": "'only' can weaken meaning",
-    "severity": "warning",
-    "start": 49,
-    "stop": 53
    },
    {
     "req": "FR-11",
@@ -1861,15 +1825,6 @@
     "stop": 23
    },
    {
-    "req": "FR-13",
-    "rule": "Passive",
-    "word": "is Completed",
-    "message": "'is Completed' may be passive voice",
-    "severity": "warning",
-    "start": 100,
-    "stop": 112
-   },
-   {
     "req": "FR-14",
     "rule": "TooWordy",
     "word": "shall",
@@ -1877,6 +1832,15 @@
     "severity": "warning",
     "start": 18,
     "stop": 23
+   },
+   {
+    "req": "FR-14",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 139,
+    "stop": 144
    },
    {
     "req": "FR-15",
@@ -2023,15 +1987,6 @@
     "stop": 23
    },
    {
-    "req": "FR-29",
-    "rule": "Adverbs",
-    "word": "only",
-    "message": "'only' can weaken meaning",
-    "severity": "warning",
-    "start": 64,
-    "stop": 68
-   },
-   {
     "req": "FR-30",
     "rule": "TooWordy",
     "word": "shall",
@@ -2042,6 +1997,159 @@
    },
    {
     "req": "FR-31",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-32",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-33",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-34",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-35",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-36",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-36",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 161,
+    "stop": 166
+   },
+   {
+    "req": "FR-37",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-37",
+    "rule": "Adverbs",
+    "word": "only",
+    "message": "'only' can weaken meaning",
+    "severity": "warning",
+    "start": 30,
+    "stop": 34
+   },
+   {
+    "req": "FR-38",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-39",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-40",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-41",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-42",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-42",
+    "rule": "Adverbs",
+    "word": "only",
+    "message": "'only' can weaken meaning",
+    "severity": "warning",
+    "start": 41,
+    "stop": 45
+   },
+   {
+    "req": "FR-43",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-44",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 18,
+    "stop": 23
+   },
+   {
+    "req": "FR-45",
     "rule": "TooWordy",
     "word": "shall",
     "message": "'shall' is wordy or unneeded",
@@ -2066,15 +2174,6 @@
     "severity": "warning",
     "start": 19,
     "stop": 24
-   },
-   {
-    "req": "NFR-02",
-    "rule": "Adverbs",
-    "word": "only",
-    "message": "'only' can weaken meaning",
-    "severity": "warning",
-    "start": 41,
-    "stop": 45
    },
    {
     "req": "NFR-03",
@@ -2113,6 +2212,15 @@
     "stop": 24
    },
    {
+    "req": "NFR-05",
+    "rule": "Passive",
+    "word": "is restored",
+    "message": "'is restored' may be passive voice",
+    "severity": "warning",
+    "start": 135,
+    "stop": 146
+   },
+   {
     "req": "NFR-06",
     "rule": "TooWordy",
     "word": "shall",
@@ -2138,6 +2246,15 @@
     "severity": "warning",
     "start": 19,
     "stop": 24
+   },
+   {
+    "req": "NFR-08",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 87,
+    "stop": 92
    },
    {
     "req": "NFR-09",
@@ -2168,15 +2285,69 @@
    },
    {
     "req": "NFR-10",
+    "rule": "Passive",
+    "word": "be added",
+    "message": "'be added' may be passive voice",
+    "severity": "warning",
+    "start": 87,
+    "stop": 95
+   },
+   {
+    "req": "NFR-10",
     "rule": "Adverbs",
     "word": "only",
     "message": "'only' can weaken meaning",
     "severity": "warning",
-    "start": 143,
-    "stop": 147
+    "start": 108,
+    "stop": 112
    },
    {
     "req": "NFR-11",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 19,
+    "stop": 24
+   },
+   {
+    "req": "NFR-11",
+    "rule": "Adverbs",
+    "word": "only",
+    "message": "'only' can weaken meaning",
+    "severity": "warning",
+    "start": 69,
+    "stop": 73
+   },
+   {
+    "req": "NFR-12",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 19,
+    "stop": 24
+   },
+   {
+    "req": "NFR-13",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 19,
+    "stop": 24
+   },
+   {
+    "req": "NFR-14",
+    "rule": "TooWordy",
+    "word": "shall",
+    "message": "'shall' is wordy or unneeded",
+    "severity": "warning",
+    "start": 19,
+    "stop": 24
+   },
+   {
+    "req": "NFR-15",
     "rule": "TooWordy",
     "word": "shall",
     "message": "'shall' is wordy or unneeded",

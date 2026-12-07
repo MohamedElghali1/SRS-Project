@@ -1,16 +1,8 @@
 {
  "baseline": {
-  "label": "Baseline submitted to QA: 31 FRs and 10 NFRs",
-  "analysed": 41,
+  "label": "Revised list: 45 FRs and 15 NFRs",
+  "analysed": 60,
   "findings": [
-   {
-    "req": "FR-03",
-    "smell": "Open-ended, non-verifiable terms",
-    "start": 108,
-    "stop": 117,
-    "word": "Completed",
-    "inside_word": false
-   },
    {
     "req": "FR-05",
     "smell": "Vague Pronoun",
@@ -22,25 +14,41 @@
    {
     "req": "FR-06",
     "smell": "Subjective Language",
-    "start": 81,
-    "stop": 84,
+    "start": 23,
+    "stop": 26,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "FR-06",
+    "smell": "Subjective Language",
+    "start": 87,
+    "stop": 90,
     "word": "Way",
     "inside_word": false
    },
    {
     "req": "FR-06",
     "smell": "Open-ended, non-verifiable terms",
-    "start": 101,
-    "stop": 110,
+    "start": 107,
+    "stop": 116,
     "word": "Completed",
     "inside_word": false
    },
    {
     "req": "FR-08",
     "smell": "Subjective Language",
-    "start": 92,
-    "stop": 95,
+    "start": 108,
+    "stop": 111,
     "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-08",
+    "smell": "Subjective Language",
+    "start": 117,
+    "stop": 124,
+    "word": "require",
     "inside_word": false
    },
    {
@@ -54,17 +62,9 @@
    {
     "req": "FR-11",
     "smell": "Subjective Language",
-    "start": 143,
-    "stop": 146,
+    "start": 108,
+    "stop": 111,
     "word": "new",
-    "inside_word": false
-   },
-   {
-    "req": "FR-13",
-    "smell": "Open-ended, non-verifiable terms",
-    "start": 89,
-    "stop": 98,
-    "word": "Completed",
     "inside_word": false
    },
    {
@@ -78,40 +78,120 @@
    {
     "req": "FR-15",
     "smell": "Subjective Language",
-    "start": 130,
-    "stop": 134,
-    "word": "free",
-    "inside_word": false
-   },
-   {
-    "req": "FR-23",
-    "smell": "Subjective Language",
-    "start": 87,
-    "stop": 96,
+    "start": 145,
+    "stop": 154,
     "word": "available",
     "inside_word": false
    },
    {
-    "req": "NFR-03",
+    "req": "FR-24",
+    "smell": "Vague Pronoun",
+    "start": 36,
+    "stop": 40,
+    "word": "that",
+    "inside_word": false
+   },
+   {
+    "req": "FR-24",
+    "smell": "Negative Statement",
+    "start": 44,
+    "stop": 47,
+    "word": "not",
+    "inside_word": false
+   },
+   {
+    "req": "FR-25",
+    "smell": "Vague Pronoun",
+    "start": 88,
+    "stop": 93,
+    "word": "which",
+    "inside_word": false
+   },
+   {
+    "req": "FR-25",
     "smell": "Subjective Language",
-    "start": 34,
-    "stop": 42,
+    "start": 103,
+    "stop": 112,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "FR-27",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 99,
+    "stop": 105,
+    "word": "amount",
+    "inside_word": false
+   },
+   {
+    "req": "FR-27",
+    "smell": "Subjective Language",
+    "start": 124,
+    "stop": 130,
+    "word": "method",
+    "inside_word": false
+   },
+   {
+    "req": "FR-34",
+    "smell": "Vague Pronoun",
+    "start": 129,
+    "stop": 133,
+    "word": "that",
+    "inside_word": false
+   },
+   {
+    "req": "FR-42",
+    "smell": "Subjective Language",
+    "start": 110,
+    "stop": 117,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "FR-44",
+    "smell": "Subjective Language",
+    "start": 69,
+    "stop": 77,
     "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "FR-45",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 129,
+    "stop": 137,
+    "word": "earliest",
+    "inside_word": false
+   },
+   {
+    "req": "FR-45",
+    "smell": "Superlatives",
+    "start": 129,
+    "stop": 137,
+    "word": "earliest",
     "inside_word": false
    },
    {
     "req": "NFR-03",
     "smell": "Subjective Language",
-    "start": 48,
-    "stop": 55,
-    "word": "private",
+    "start": 31,
+    "stop": 39,
+    "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-04",
+    "smell": "Subjective Language",
+    "start": 20,
+    "stop": 29,
+    "word": "available",
     "inside_word": false
    },
    {
     "req": "NFR-04",
     "smell": "Superlatives",
-    "start": 42,
-    "stop": 47,
+    "start": 33,
+    "stop": 38,
     "word": "least",
     "inside_word": false
    },
@@ -132,6 +212,22 @@
     "inside_word": false
    },
    {
+    "req": "NFR-05",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 72,
+    "stop": 77,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Superlatives",
+    "start": 152,
+    "stop": 156,
+    "word": "most",
+    "inside_word": false
+   },
+   {
     "req": "NFR-06",
     "smell": "Superlatives",
     "start": 28,
@@ -141,10 +237,10 @@
    },
    {
     "req": "NFR-07",
-    "smell": "Subjective Language",
-    "start": 20,
-    "stop": 26,
-    "word": "simple",
+    "smell": "Superlatives",
+    "start": 26,
+    "stop": 31,
+    "word": "least",
     "inside_word": false
    },
    {
@@ -157,40 +253,112 @@
    },
    {
     "req": "NFR-09",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 29,
+    "stop": 35,
+    "word": "latest",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-09",
     "smell": "Superlatives",
-    "start": 39,
-    "stop": 43,
-    "word": "most",
+    "start": 29,
+    "stop": 35,
+    "word": "latest",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-09",
+    "smell": "Superlatives",
+    "start": 100,
+    "stop": 105,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-09",
+    "smell": "Subjective Language",
+    "start": 117,
+    "stop": 121,
+    "word": "wide",
     "inside_word": false
    },
    {
     "req": "NFR-10",
     "smell": "Subjective Language",
-    "start": 49,
-    "stop": 52,
+    "start": 56,
+    "stop": 59,
     "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-10",
+    "smell": "Subjective Language",
+    "start": 68,
+    "stop": 74,
+    "word": "method",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-12",
+    "smell": "Subjective Language",
+    "start": 50,
+    "stop": 58,
+    "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-13",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 21,
+    "stop": 26,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-13",
+    "smell": "Superlatives",
+    "start": 113,
+    "stop": 118,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-14",
+    "smell": "Superlatives",
+    "start": 27,
+    "stop": 31,
+    "word": "most",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-15",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-15",
+    "smell": "Superlatives",
+    "start": 41,
+    "stop": 46,
+    "word": "least",
     "inside_word": false
    }
   ],
   "errors": []
  },
  "original": {
-  "label": "Original list: 30 FRs and 10 NFRs",
-  "analysed": 40,
+  "label": "Original list: 69 FRs and 15 NFRs",
+  "analysed": 84,
   "findings": [
-   {
-    "req": "FR-03",
-    "smell": "Open-ended, non-verifiable terms",
-    "start": 74,
-    "stop": 83,
-    "word": "completed",
-    "inside_word": false
-   },
    {
     "req": "FR-05",
     "smell": "Vague Pronoun",
-    "start": 54,
-    "stop": 59,
+    "start": 59,
+    "stop": 64,
     "word": "which",
     "inside_word": false
    },
@@ -229,17 +397,25 @@
    {
     "req": "FR-12",
     "smell": "Subjective Language",
-    "start": 101,
-    "stop": 104,
+    "start": 85,
+    "stop": 88,
     "word": "new",
     "inside_word": false
    },
    {
     "req": "FR-15",
     "smell": "Open-ended, non-verifiable terms",
-    "start": 92,
-    "stop": 101,
-    "word": "completed",
+    "start": 89,
+    "stop": 98,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-16",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
     "inside_word": false
    },
    {
@@ -262,8 +438,8 @@
     "req": "FR-20",
     "smell": "Subjective Language",
     "start": 98,
-    "stop": 102,
-    "word": "free",
+    "stop": 107,
+    "word": "available",
     "inside_word": false
    },
    {
@@ -285,144 +461,113 @@
    {
     "req": "FR-27",
     "smell": "Subjective Language",
-    "start": 64,
-    "stop": 67,
+    "start": 72,
+    "stop": 75,
     "word": "Way",
     "inside_word": false
    },
    {
-    "req": "NFR-03",
-    "smell": "Subjective Language",
-    "start": 34,
-    "stop": 42,
-    "word": "personal",
+    "req": "FR-27",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 92,
+    "stop": 101,
+    "word": "Completed",
     "inside_word": false
    },
    {
-    "req": "NFR-03",
-    "smell": "Subjective Language",
-    "start": 48,
-    "stop": 55,
-    "word": "private",
+    "req": "FR-33",
+    "smell": "Vague Pronoun",
+    "start": 36,
+    "stop": 40,
+    "word": "that",
     "inside_word": false
    },
    {
-    "req": "NFR-04",
-    "smell": "Superlatives",
-    "start": 42,
+    "req": "FR-33",
+    "smell": "Negative Statement",
+    "start": 44,
     "stop": 47,
-    "word": "least",
+    "word": "not",
     "inside_word": false
    },
    {
-    "req": "NFR-05",
-    "smell": "Ambiguous Adverbs and Adjectives",
+    "req": "FR-34",
+    "smell": "Vague Pronoun",
+    "start": 88,
+    "stop": 93,
+    "word": "which",
+    "inside_word": false
+   },
+   {
+    "req": "FR-34",
+    "smell": "Subjective Language",
+    "start": 103,
+    "stop": 112,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "FR-35",
+    "smell": "Subjective Language",
     "start": 17,
-    "stop": 21,
-    "word": "back",
+    "stop": 24,
+    "word": "require",
     "inside_word": false
    },
    {
-    "req": "NFR-05",
+    "req": "FR-36",
+    "smell": "Negative Statement",
+    "start": 17,
+    "stop": 20,
+    "word": "not",
+    "inside_word": false
+   },
+   {
+    "req": "FR-40",
     "smell": "Ambiguous Adverbs and Adjectives",
-    "start": 38,
-    "stop": 43,
-    "word": "every",
-    "inside_word": false
-   },
-   {
-    "req": "NFR-06",
-    "smell": "Superlatives",
-    "start": 28,
-    "stop": 33,
-    "word": "least",
-    "inside_word": false
-   },
-   {
-    "req": "NFR-07",
-    "smell": "Subjective Language",
-    "start": 20,
-    "stop": 26,
-    "word": "simple",
-    "inside_word": false
-   },
-   {
-    "req": "NFR-07",
-    "smell": "Subjective Language",
-    "start": 40,
-    "stop": 43,
-    "word": "new",
-    "inside_word": false
-   },
-   {
-    "req": "NFR-09",
-    "smell": "Superlatives",
-    "start": 39,
-    "stop": 43,
-    "word": "most",
-    "inside_word": false
-   },
-   {
-    "req": "NFR-10",
-    "smell": "Subjective Language",
-    "start": 49,
-    "stop": 52,
-    "word": "new",
-    "inside_word": false
-   }
-  ],
-  "errors": []
- },
- "corrected": {
-  "label": "After corrective actions: 31 FRs and 11 NFRs",
-  "analysed": 42,
-  "findings": [
-   {
-    "req": "FR-03",
-    "smell": "Open-ended, non-verifiable terms",
-    "start": 108,
-    "stop": 117,
-    "word": "Completed",
-    "inside_word": false
-   },
-   {
-    "req": "FR-06",
-    "smell": "Subjective Language",
     "start": 99,
-    "stop": 102,
-    "word": "Way",
-    "inside_word": false
-   },
-   {
-    "req": "FR-10",
-    "smell": "Subjective Language",
-    "start": 96,
-    "stop": 103,
-    "word": "section",
-    "inside_word": false
-   },
-   {
-    "req": "FR-13",
-    "smell": "Open-ended, non-verifiable terms",
-    "start": 96,
     "stop": 105,
-    "word": "Completed",
+    "word": "amount",
     "inside_word": false
    },
    {
-    "req": "FR-15",
+    "req": "FR-40",
     "smell": "Subjective Language",
     "start": 124,
-    "stop": 133,
-    "word": "available",
+    "stop": 130,
+    "word": "method",
     "inside_word": false
    },
    {
-    "req": "FR-23",
+    "req": "FR-45",
     "smell": "Subjective Language",
-    "start": 96,
-    "stop": 105,
-    "word": "available",
+    "start": 89,
+    "stop": 92,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-48",
+    "smell": "Subjective Language",
+    "start": 37,
+    "stop": 40,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "FR-58",
+    "smell": "Negative Statement",
+    "start": 99,
+    "stop": 102,
+    "word": "not",
+    "inside_word": false
+   },
+   {
+    "req": "FR-67",
+    "smell": "Subjective Language",
+    "start": 69,
+    "stop": 77,
+    "word": "personal",
     "inside_word": false
    },
    {
@@ -444,8 +589,8 @@
    {
     "req": "NFR-04",
     "smell": "Superlatives",
-    "start": 37,
-    "stop": 42,
+    "start": 33,
+    "stop": 38,
     "word": "least",
     "inside_word": false
    },
@@ -460,9 +605,25 @@
    {
     "req": "NFR-05",
     "smell": "Ambiguous Adverbs and Adjectives",
-    "start": 43,
-    "stop": 48,
+    "start": 38,
+    "stop": 43,
     "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 72,
+    "stop": 77,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Superlatives",
+    "start": 152,
+    "stop": 156,
+    "word": "most",
     "inside_word": false
    },
    {
@@ -476,73 +637,448 @@
    {
     "req": "NFR-07",
     "smell": "Superlatives",
-    "start": 27,
-    "stop": 32,
+    "start": 26,
+    "stop": 31,
     "word": "least",
     "inside_word": false
    },
    {
-    "req": "NFR-08",
-    "smell": "Ambiguous Adverbs and Adjectives",
-    "start": 22,
-    "stop": 27,
-    "word": "every",
+    "req": "NFR-07",
+    "smell": "Subjective Language",
+    "start": 40,
+    "stop": 43,
+    "word": "new",
     "inside_word": false
    },
    {
     "req": "NFR-09",
     "smell": "Ambiguous Adverbs and Adjectives",
-    "start": 58,
-    "stop": 64,
+    "start": 29,
+    "stop": 35,
     "word": "latest",
     "inside_word": false
    },
    {
     "req": "NFR-09",
     "smell": "Superlatives",
-    "start": 58,
-    "stop": 64,
+    "start": 29,
+    "stop": 35,
     "word": "latest",
     "inside_word": false
    },
    {
     "req": "NFR-09",
+    "smell": "Superlatives",
+    "start": 100,
+    "stop": 105,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-09",
     "smell": "Subjective Language",
-    "start": 138,
-    "stop": 142,
+    "start": 117,
+    "stop": 121,
     "word": "wide",
     "inside_word": false
    },
    {
+    "req": "NFR-10",
+    "smell": "Subjective Language",
+    "start": 56,
+    "stop": 59,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-10",
+    "smell": "Subjective Language",
+    "start": 68,
+    "stop": 74,
+    "word": "method",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-12",
+    "smell": "Subjective Language",
+    "start": 50,
+    "stop": 58,
+    "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-13",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 21,
+    "stop": 26,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-13",
+    "smell": "Superlatives",
+    "start": 113,
+    "stop": 118,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-14",
+    "smell": "Superlatives",
+    "start": 27,
+    "stop": 31,
+    "word": "most",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-15",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-15",
+    "smell": "Superlatives",
+    "start": 41,
+    "stop": 46,
+    "word": "least",
+    "inside_word": false
+   }
+  ],
+  "errors": []
+ },
+ "corrected": {
+  "label": "Revised list after corrective actions",
+  "analysed": 60,
+  "findings": [
+   {
+    "req": "FR-06",
+    "smell": "Subjective Language",
+    "start": 23,
+    "stop": 26,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "FR-06",
+    "smell": "Subjective Language",
+    "start": 87,
+    "stop": 90,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-06",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 107,
+    "stop": 116,
+    "word": "Completed",
+    "inside_word": false
+   },
+   {
+    "req": "FR-08",
+    "smell": "Subjective Language",
+    "start": 108,
+    "stop": 111,
+    "word": "Way",
+    "inside_word": false
+   },
+   {
+    "req": "FR-08",
+    "smell": "Subjective Language",
+    "start": 117,
+    "stop": 124,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "FR-10",
+    "smell": "Open-ended, non-verifiable terms",
+    "start": 17,
+    "stop": 22,
+    "word": "limit",
+    "inside_word": false
+   },
+   {
+    "req": "FR-11",
+    "smell": "Subjective Language",
+    "start": 108,
+    "stop": 111,
+    "word": "new",
+    "inside_word": false
+   },
+   {
+    "req": "FR-14",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "FR-15",
+    "smell": "Subjective Language",
+    "start": 145,
+    "stop": 154,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "FR-24",
+    "smell": "Vague Pronoun",
+    "start": 36,
+    "stop": 40,
+    "word": "that",
+    "inside_word": false
+   },
+   {
+    "req": "FR-24",
+    "smell": "Negative Statement",
+    "start": 44,
+    "stop": 47,
+    "word": "not",
+    "inside_word": false
+   },
+   {
+    "req": "FR-25",
+    "smell": "Vague Pronoun",
+    "start": 88,
+    "stop": 93,
+    "word": "which",
+    "inside_word": false
+   },
+   {
+    "req": "FR-25",
+    "smell": "Subjective Language",
+    "start": 103,
+    "stop": 112,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "FR-27",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 99,
+    "stop": 105,
+    "word": "amount",
+    "inside_word": false
+   },
+   {
+    "req": "FR-27",
+    "smell": "Subjective Language",
+    "start": 124,
+    "stop": 130,
+    "word": "method",
+    "inside_word": false
+   },
+   {
+    "req": "FR-34",
+    "smell": "Vague Pronoun",
+    "start": 162,
+    "stop": 166,
+    "word": "that",
+    "inside_word": false
+   },
+   {
+    "req": "FR-42",
+    "smell": "Subjective Language",
+    "start": 110,
+    "stop": 117,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "FR-44",
+    "smell": "Subjective Language",
+    "start": 69,
+    "stop": 77,
+    "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "FR-45",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 139,
+    "stop": 143,
+    "word": "next",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-03",
+    "smell": "Subjective Language",
+    "start": 31,
+    "stop": 39,
+    "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-04",
+    "smell": "Subjective Language",
+    "start": 20,
+    "stop": 29,
+    "word": "available",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-04",
+    "smell": "Superlatives",
+    "start": 33,
+    "stop": 38,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 17,
+    "stop": 21,
+    "word": "back",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 38,
+    "stop": 43,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 72,
+    "stop": 77,
+    "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-05",
+    "smell": "Superlatives",
+    "start": 162,
+    "stop": 166,
+    "word": "most",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-06",
+    "smell": "Superlatives",
+    "start": 28,
+    "stop": 33,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-07",
+    "smell": "Superlatives",
+    "start": 26,
+    "stop": 31,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-07",
+    "smell": "Subjective Language",
+    "start": 40,
+    "stop": 43,
+    "word": "new",
+    "inside_word": false
+   },
+   {
     "req": "NFR-09",
-    "smell": "Comparatives",
-    "start": 146,
-    "stop": 152,
-    "word": "larger",
+    "smell": "Ambiguous Adverbs and Adjectives",
+    "start": 33,
+    "stop": 39,
+    "word": "latest",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-09",
+    "smell": "Superlatives",
+    "start": 33,
+    "stop": 39,
+    "word": "latest",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-09",
+    "smell": "Superlatives",
+    "start": 125,
+    "stop": 130,
+    "word": "least",
     "inside_word": false
    },
    {
     "req": "NFR-09",
     "smell": "Subjective Language",
-    "start": 146,
-    "stop": 152,
-    "word": "larger",
+    "start": 142,
+    "stop": 146,
+    "word": "wide",
     "inside_word": false
    },
    {
     "req": "NFR-10",
-    "smell": "Vague Pronoun",
-    "start": 115,
-    "stop": 119,
-    "word": "that",
+    "smell": "Subjective Language",
+    "start": 56,
+    "stop": 59,
+    "word": "new",
     "inside_word": false
    },
    {
-    "req": "NFR-11",
+    "req": "NFR-10",
+    "smell": "Subjective Language",
+    "start": 68,
+    "stop": 74,
+    "word": "method",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-12",
+    "smell": "Subjective Language",
+    "start": 50,
+    "stop": 58,
+    "word": "personal",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-13",
     "smell": "Ambiguous Adverbs and Adjectives",
-    "start": 31,
-    "stop": 36,
+    "start": 21,
+    "stop": 26,
     "word": "every",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-13",
+    "smell": "Superlatives",
+    "start": 113,
+    "stop": 118,
+    "word": "least",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-14",
+    "smell": "Superlatives",
+    "start": 27,
+    "stop": 31,
+    "word": "most",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-15",
+    "smell": "Subjective Language",
+    "start": 17,
+    "stop": 24,
+    "word": "require",
+    "inside_word": false
+   },
+   {
+    "req": "NFR-15",
+    "smell": "Superlatives",
+    "start": 41,
+    "stop": 46,
+    "word": "least",
     "inside_word": false
    }
   ],

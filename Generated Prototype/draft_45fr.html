@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMSP Prototype</title>
+<style>
+:root{--b:#1f4e79;--bg:#f4f6f8;--line:#d5dbe1;--ok:#1e6b3a;--bad:#a12622}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",Arial,sans-serif;background:var(--bg);color:#1c2430}
+header{background:var(--b);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 18px}
+header strong{font-size:18px;margin-right:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px}
+nav a.on,nav a:hover{background:#ffffff2e}
+main{max-width:980px;margin:0 auto;padding:18px}
+footer{max-width:980px;margin:0 auto;padding:0 18px 70px}
+h1{font-size:22px;margin:4px 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h2{font-size:17px;margin:18px 0 8px}
+.fr{font-size:11px;font-weight:600;background:#e1ebf5;color:var(--b);padding:3px 8px;border-radius:99px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.grid .card{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1;min-width:200px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #aab4bf;border-radius:6px;background:#fff;width:100%;max-width:420px}
+input[type=checkbox]{width:auto;margin-right:6px}
+.row select{width:auto}
+button{font:inherit;padding:7px 13px;border:1px solid var(--b);background:var(--b);color:#fff;border-radius:6px;cursor:pointer}
+button.alt{background:#fff;color:var(--b)}
+button.bad{background:var(--bad);border-color:var(--bad)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:12px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:middle}
+th{background:#e8edf3}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;background:#fff}
+.err{color:var(--bad);font-weight:600}.ok{color:var(--ok);font-weight:600}.muted{color:#5b6673}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 16px;border-radius:8px;display:none;max-width:90%}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><strong>HMSP</strong><nav id="nav" aria-label="Main"></nav><div id="who" class="row"></div></header>
+<main id="app"></main>
+<footer id="clock"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+// HMSP prototype: all data lives in this browser. Payment Gateway, Email Service, SMS Service,
+// Leak Sensor Device and the passing of time are simulated.
+const AREAS = ['Smouha', 'Sidi Gaber', 'Miami', 'Agami'];
+const WINDOWS = ['09:00-12:00', '12:00-16:00', '16:00-20:00'];
+const METHODS = ['Bank card', 'Mobile wallet'];
+const FLOW = ['Booked', 'On the Way', 'In Progress', 'Completed'];
+const ACTIVE = FLOW.slice(0, 3);
+const CODES = {email: '4821', sms: '7359'};
+const HOUR = 36e5, DAY = 24 * HOUR;
+let S = null;
+const now = () => Date.now() + (S ? S.clock : 0);
+const day = n => new Date(now() + n * DAY).toISOString().slice(0, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function seed() {
+  S = null;
+  const t = Date.now(), free = [0, 1, 2, 3, 4, 5].map(day);
+  const tech = (id, name, email, extra) => ({id, role: 'technician', name, email, phone: '01000000' + id, pass: 'demo1234',
+    status: 'Active', verification: 'Approved', idDoc: 'id-card.jpg', services: [1, 2], areas: ['Smouha', 'Sidi Gaber'],
+    availability: free, windows: WINDOWS.slice(0, 2), ...extra});
+  const req = (id, category, desc, date, status, sentTo) => ({id, customer: 1, category, desc, address: 11, date, window: WINDOWS[1], photos: [], status, sentTo});
+  const quote = (id, request, tech, price, status, hoursAgo = 2, note = '') => ({id, request, tech, price, eta: '13:00', note, status, at: t - hoursAgo * HOUR});
+  const booking = (id, request, quote, price, status, more) => ({id, request, quote, tech: 2, customer: 1, price, status, confirmed: false, disputed: false, payment: 'Pending', completedAt: t - 5 * HOUR, ...more});
+  return {
+    next: 100, clock: 0, commission: 10, lastPayout: t,
+    categories: [[1,'Plumbing','Leaks, pipes, drains, water heaters'],[2,'Electrical','Wiring, sockets, lighting'],
+      [3,'Air Conditioning','Cleaning, gas refill, installation'],[4,'Appliances','Washing machines, fridges, ovens'],
+      [5,'Carpentry','Doors, cabinets, furniture'],[6,'Painting','Walls, ceilings, finishing'],[7,'Cleaning','Deep and move-in cleaning']]
+      .map(([id, name, desc]) => ({id, name, desc})),
+    users: [
+      {id:1, role:'customer', name:'Mona Adel', email:'customer@demo.test', phone:'01000001', pass:'demo1234', status:'Active',
+       addresses:[{id:11, area:'Smouha', street:'12 Fawzy Moaz St'}]},
+      tech(2, 'Karim Nabil', 'tech@demo.test', {windows: WINDOWS}),
+      tech(3, 'Hany Samir', 'tech2@demo.test'),
+      tech(4, 'Youssef Tarek', 'newtech@demo.test', {verification:'Pending', services:[], areas:[], availability:[], windows:[]}),
+      {id:5, role:'admin', name:'Site Admin', email:'admin@demo.test', phone:'01000005', pass:'demo1234', status:'Active'},
+      {id:6, role:'customer', name:'Omar Fathy', email:'blocked@demo.test', phone:'01000006', pass:'demo1234', status:'Suspended',
+       reason:'Repeated false complaints', addresses:[]}
+    ],
+    requests: [req(21, 1, 'Kitchen sink is leaking under the cabinet', day(2), 'Open', [2, 3]),
+      req(22, 2, 'Living room socket sparks when used', day(3), 'Open', [2, 3]),
+      req(23, 1, 'Replace bathroom mixer tap', day(0), 'Booked', [2]), req(24, 2, 'Install a ceiling light', day(1), 'Booked', [2]),
+      req(25, 1, 'Blocked shower drain', day(-9), 'Booked', [2]), req(26, 2, 'Replace the main switch board', day(-3), 'Booked', [2])],
+    quotes: [quote(31, 21, 2, 350, 'Submitted', 2, 'Includes a new seal'), quote(32, 21, 3, 300, 'Submitted', 30, 'Parts not included'),
+      quote(33, 23, 2, 420, 'Accepted'), quote(34, 24, 2, 200, 'Accepted'), quote(35, 25, 2, 150, 'Accepted'), quote(36, 26, 2, 500, 'Accepted')],
+    bookings: [booking(41, 23, 33, 420, 'Completed'), booking(42, 24, 34, 200, 'Booked'),
+      booking(43, 25, 35, 150, 'Completed', {confirmed: true, payment: 'Paid', completedAt: t - 8 * DAY}),
+      booking(44, 26, 36, 500, 'Completed', {confirmed: true, completedAt: t - 3 * DAY})],
+    payments: [{id:51, booking:43, amount:150, commission:15, method:'Bank card', at: t - 8 * DAY, paidOut:false}],
+    payouts: [],
+    reviews: [{id:61, booking:43, tech:2, customer:1, rating:5, text:'Quick and clean work', approved:false},
+      {id:62, booking:null, tech:2, customer:1, rating:5, text:'On time', approved:true},
+      {id:63, booking:null, tech:3, customer:1, rating:4, text:'Good price', approved:true}],
+    complaints: [{id:71, booking:43, by:1, text:'The technician arrived one hour late', status:'Open', decision:'', dispute:false}],
+    notes: [{to:1, text:'New quotation: EGP 350 from Karim Nabil'}, {to:1, text:'New quotation: EGP 300 from Hany Samir'},
+      {to:1, text:'Your booking status changed to Completed'}, {to:2, text:'New service request: Plumbing'}]
+  };
+}
+
+/* ---------- business rules (the functional requirements) ---------- */
+const user = id => S.users.find(u => u.id === id);
+const find = (list, id) => S[list].find(x => x.id === id);
+const catName = id => find('categories', id)?.name ?? 'Removed category';
+const rating = t => { const r = S.reviews.filter(x => x.tech === t && x.approved); return r.length ? (r.reduce((a, x) => a + x.rating, 0) / r.length).toFixed(1) : 'new'; };
+const notify = (to, text) => S.notes.unshift({to, text});                         // FR-11
+const notifyAdmins = text => S.users.filter(u => u.role === 'admin').forEach(a => notify(a.id, text));
+const fail = msg => { throw new Error(msg); };
+const strong = p => p.length >= 8 && /[a-z]/i.test(p) && /\d/.test(p);            // NFR-15
+
+function login(email, pass) {                                                     // FR-01, FR-18, NFR-15
+  const u = S.users.find(x => x.email === email.trim().toLowerCase() && x.status !== 'Deleted');
+  if (!u) fail('Wrong email or password.');
+  const locked = 'Too many failed attempts. The account is locked for 15 minutes.';
+  if (u.lockedUntil > now()) fail(locked);
+  if (u.pass !== pass) {
+    u.fails = (u.fails || 0) + 1;
+    if (u.fails >= 5) { u.fails = 0; u.lockedUntil = now() + HOUR / 4; fail(locked); }
+    fail('Wrong email or password.');
+  }
+  u.fails = 0;
+  if (u.status === 'Suspended') fail('This account is suspended. Reason: ' + u.reason);
+  return u;
+}
+function checkAccount(d) {
+  if (S.users.some(u => u.email === d.email.trim().toLowerCase())) fail('This email is already used.');
+  if (S.users.some(u => u.phone === d.phone.trim())) fail('This phone number is already used.');
+  if (!strong(d.pass)) fail('Use 8 or more characters with letters and digits.');
+}
+function addUser(d, role) {
+  const u = {id: S.next++, role, name: d.name.trim(), email: d.email.trim().toLowerCase(), phone: d.phone.trim(), pass: d.pass, status: 'Active'};
+  if (role === 'customer') u.addresses = [];
+  if (role === 'technician') Object.assign(u, {verification: 'Pending', idDoc: '', services: [], areas: [], availability: [], windows: []});
+  S.users.push(u);
+  return u;
+}
+function register(d, emailCode, smsCode) {                                        // FR-07
+  checkAccount(d);
+  if (emailCode !== CODES.email || smsCode !== CODES.sms) fail('Wrong verification code. The account is not activated.');
+  return addUser(d, d.role === 'technician' ? 'technician' : 'customer');
+}
+function createAdmin(by, d) {                                                     // FR-37
+  if (by?.role !== 'admin') fail('Only an administrator can create an administrator.');
+  checkAccount(d);
+  return addUser(d, 'admin');
+}
+function matches(r) {                                                             // FR-15
+  const area = user(r.customer).addresses.find(a => a.id === r.address)?.area;
+  const busy = t => S.bookings.some(b => { const o = find('requests', b.request); return b.tech === t && ACTIVE.includes(b.status) && o.date === r.date && o.window === r.window; });
+  return S.users.filter(t => t.role === 'technician' && t.status === 'Active' && t.verification === 'Approved'
+    && t.services.includes(r.category) && t.areas.includes(area) && t.availability.includes(r.date) && t.windows.includes(r.window)
+    && !busy(t.id) && !r.excluded?.includes(t.id));
+}
+function createRequest(customer, d) {                                             // FR-02, FR-17
+  if (!user(customer).addresses.some(a => a.id === d.address)) fail('Add an address first.');
+  const r = {id: S.next++, customer, status: 'Open', ...d};
+  r.sentTo = matches(r).map(t => t.id);
+  S.requests.push(r);
+  r.sentTo.forEach(t => notify(t, `New service request: ${catName(r.category)}`));
+  return r;
+}
+function submitQuote(tech, request, price, eta, note) {                           // FR-22
+  const r = find('requests', request), t = user(tech);
+  if (t.verification !== 'Approved' || !r.sentTo.includes(tech)) fail('This request was not sent to you.');
+  if (r.status !== 'Open') fail('This request is no longer open.');
+  if (!(price > 0) || !eta) fail('Enter a price above zero and an arrival time.');
+  if (S.quotes.some(q => q.request === request && q.tech === tech && q.status === 'Submitted')) fail('You already sent a quotation.');
+  S.quotes.push({id: S.next++, request, tech, price, eta, note, status: 'Submitted', at: now()});
+  notify(r.customer, `New quotation: EGP ${price} from ${t.name}`);
+}
+function withdraw(tech, id) {                                                     // FR-23
+  const q = find('quotes', id);
+  if (q.tech !== tech || q.status !== 'Submitted') fail('Only an open quotation of yours can be withdrawn.');
+  q.status = 'Withdrawn';
+}
+function payOut() {                                                               // FR-29
+  const totals = {};
+  S.payments.filter(p => !p.paidOut).forEach(p => { const t = find('bookings', p.booking).tech; totals[t] = (totals[t] || 0) + p.amount - p.commission; p.paidOut = true; });
+  Object.entries(totals).forEach(([t, amount]) => { S.payouts.push({tech: +t, amount, at: now()}); notify(+t, `Weekly payout of EGP ${amount} sent`); });
+}
+function tick() {                                                                 // things the Time actor does
+  S.quotes.forEach(q => { if (q.status === 'Submitted' && now() - q.at >= 48 * HOUR) q.status = 'Expired'; });   // FR-24
+  S.bookings.forEach(b => { if (b.status === 'Completed' && !b.confirmed && !b.disputed && now() - b.completedAt >= 48 * HOUR) b.confirmed = true; });
+  if (now() - S.lastPayout >= 7 * DAY) { S.lastPayout = now(); payOut(); }
+}
+function acceptQuote(id) {                                                        // FR-05
+  tick();
+  const q = find('quotes', id), r = find('requests', q.request);
+  if (q.status !== 'Submitted' || r.status !== 'Open') fail('This quotation is no longer open.');
+  r.status = 'Booked';
+  S.quotes.filter(x => x.request === r.id && x.status === 'Submitted').forEach(x => {
+    x.status = x.id === id ? 'Accepted' : 'Declined';
+    notify(x.tech, x.id === id ? 'Your quotation was accepted' : 'The customer accepted another quotation');
+  });
+  S.bookings.push({id: S.next++, request: r.id, quote: id, tech: q.tech, customer: r.customer, price: q.price, status: 'Booked', confirmed: false, disputed: false, payment: 'Pending'});
+}
+function nextStatus(tech, id) {                                                   // FR-06
+  const b = find('bookings', id), i = FLOW.indexOf(b.status);
+  if (b.tech !== tech || i < 0 || i === FLOW.length - 1) fail('This status cannot be changed.');
+  b.status = FLOW[i + 1];
+  if (b.status === 'Completed') b.completedAt = now();
+  notify(b.customer, `Your booking status changed to ${b.status}`);
+}
+function endBooking(b, by) {                                                      // FR-32
+  b.status = 'Cancelled';
+  const r = find('requests', b.request);
+  S.quotes.filter(q => q.request === r.id && q.status === 'Accepted').forEach(q => q.status = 'Declined');
+  if (by === 'technician') {
+    r.status = 'Open';
+    r.excluded = [...(r.excluded || []), b.tech];
+    r.sentTo = matches(r).map(t => t.id);
+    r.sentTo.forEach(t => notify(t, `Reopened service request: ${catName(r.category)}`));
+    notify(b.customer, 'The technician’s booking was cancelled. Your request is open again.');
+  } else {
+    r.status = 'Closed';
+    notify(b.tech, 'The customer’s booking was cancelled');
+  }
+}
+function cancel(who, id, reason = '') {                                           // FR-08
+  const b = find('bookings', id);
+  if (who !== b.customer && who !== b.tech) fail('This is not your booking.');
+  if (b.status !== 'Booked') fail('A booking can be cancelled only before its status becomes On the Way.');
+  if (who === b.tech && !reason.trim()) fail('Give a reason for the cancellation.');
+  b.reason = reason;
+  endBooking(b, who === b.tech ? 'technician' : 'customer');
+}
+function awaiting(customer, id) {
+  tick();
+  const b = find('bookings', id);
+  if (b.customer !== customer || b.status !== 'Completed' || b.confirmed || b.disputed) fail('Nothing to confirm for this booking.');
+  return b;
+}
+const confirmDone = (customer, id) => { awaiting(customer, id).confirmed = true; };   // FR-34
+function dispute(customer, id, text) {                                            // FR-34
+  awaiting(customer, id).disputed = true;
+  S.complaints.push({id: S.next++, booking: id, by: customer, text, status: 'Open', decision: '', dispute: true});
+  notifyAdmins('A completion was disputed');
+}
+function pay(id, method, approved) {                                              // FR-03, FR-26, FR-27, FR-28
+  tick();
+  const b = find('bookings', id);
+  if (b.status !== 'Completed' || !b.confirmed || b.disputed) fail('Payment opens after you confirm completion, or after 48 hours without a dispute.');
+  if (b.payment === 'Paid') fail('This booking is already paid.');
+  if (!METHODS.includes(method)) fail('Pay by bank card or mobile wallet.');
+  if (!approved) { b.payment = 'Failed'; notify(b.customer, 'Payment declined by the Payment Gateway'); fail('Payment declined. Please try again.'); }
+  b.payment = 'Paid';
+  const commission = Math.round(b.price * S.commission) / 100;
+  S.payments.push({id: S.next++, booking: id, amount: b.price, commission, method, at: now(), paidOut: false});
+  notify(b.customer, `Payment of EGP ${b.price} confirmed. Your receipt is on the booking.`);
+  notify(b.tech, `Payment of EGP ${b.price} received (commission EGP ${commission})`);
+}
+function review(customer, id, stars, text) {                                      // FR-13
+  const b = find('bookings', id);
+  if (b.customer !== customer || b.status !== 'Completed') fail('You can review your booking after it is Completed.');
+  if (S.reviews.some(r => r.booking === id)) fail('You already reviewed this booking.');
+  S.reviews.push({id: S.next++, booking: id, tech: b.tech, customer, rating: stars, text, approved: false});
+}
+function moderate(id, approve, reason = '') {                                     // FR-42
+  const r = find('reviews', id);
+  if (!approve && !reason.trim()) fail('Record a reason for the rejection.');
+  r.approved = approve;
+  r.rejected = approve ? '' : reason;
+  notify(r.customer, approve ? 'Your review was published' : 'Your review was rejected: ' + reason);
+  if (approve) notify(r.tech, 'A new review was published');
+}
+function complain(who, id, text) {                                                // FR-20
+  const b = find('bookings', id);
+  if (who !== b?.customer && who !== b?.tech) fail('You can only complain about your own bookings.');
+  S.complaints.push({id: S.next++, booking: id, by: who, text, status: 'Open', decision: '', dispute: false});
+  notifyAdmins('A new complaint was sent');
+}
+function resolve(id, decision) {                                                  // FR-40
+  const c = find('complaints', id);
+  if (c.status !== 'Open') fail('This complaint is already resolved.');
+  Object.assign(c, {status: 'Resolved', decision});
+  if (c.dispute) Object.assign(find('bookings', c.booking), {disputed: false, confirmed: true});
+  notify(c.by, 'Your complaint was resolved: ' + decision);
+}
+function suspend(id, reason) {                                                    // FR-36
+  if (!reason.trim()) fail('Record a reason.');
+  const u = user(id);
+  Object.assign(u, {status: 'Suspended', reason});
+  S.requests.filter(r => r.customer === id && r.status === 'Open').forEach(r => r.status = 'Closed');
+  S.quotes.filter(q => q.tech === id && q.status === 'Submitted').forEach(q => q.status = 'Withdrawn');
+  S.bookings.filter(b => (b.customer === id || b.tech === id) && ACTIVE.includes(b.status)).forEach(b => endBooking(b, u.role));
+  notify(id, 'Your account was suspended: ' + reason);
+}
+function deleteAccount(u) {                                                       // FR-43
+  if (u.role === 'admin') fail('Administrator accounts are not deleted here.');
+  if (S.bookings.some(b => (b.customer === u.id || b.tech === u.id) && (ACTIVE.includes(b.status) || (b.status === 'Completed' && b.payment !== 'Paid'))))
+    fail('You have an open or unpaid booking.');
+  S.requests.filter(r => r.customer === u.id && r.status === 'Open').forEach(r => r.status = 'Closed');
+  S.quotes.filter(q => q.tech === u.id && q.status === 'Submitted').forEach(q => q.status = 'Withdrawn');
+  Object.assign(u, {status: 'Deleted', name: 'Deleted user', email: '', phone: '', pass: '', idDoc: '', addresses: []});
+}
+function exportData(u) {                                                          // FR-44
+  const {pass, fails, lockedUntil, ...profile} = u, mine = x => x.customer === u.id || x.tech === u.id;
+  return {profile, requests: S.requests.filter(mine), bookings: S.bookings.filter(mine), reviews: S.reviews.filter(mine),
+    complaints: S.complaints.filter(c => c.by === u.id), notifications: S.notes.filter(n => n.to === u.id)};
+}
+function leak(customer) {                                                         // FR-45
+  const a = user(customer).addresses[0];
+  if (!a) fail('Save an address first.');
+  const next = WINDOWS.find(w => parseInt(w, 10) > new Date(now()).getHours());
+  const r = createRequest(customer, {category: 1, desc: 'Leak confirmed by the leak sensor', address: a.id, date: day(next ? 0 : 1), window: next || WINDOWS[0], photos: []});
+  notify(customer, 'Your leak sensor confirmed a leak. A plumbing request was created.');
+  return r;
+}
+function checkFiles(files, types, max) {                                          // NFR-14
+  if (files.length > max) fail(`Attach at most ${max} file(s).`);
+  if (files.some(f => !types.includes(f.type) || f.size > 5 * 1024 * 1024)) fail('Use ' + types.map(t => t.split('/')[1].toUpperCase()).join(', ') + ' files of 5 MB or less.');
+  return files.map(f => f.name);
+}
+
+/* ---------- screens ---------- */
+let me = null, demo = false, pending = null, resetFor = '';
+const save = () => { if (!demo) localStorage.setItem('hmsp3', JSON.stringify(S)); };
+const h = (title, frs) => `<h1>${title} ${frs.split(' ').map(f => `<span class="fr">${f}</span>`).join('')}</h1>`;
+const opt = (v, label, sel) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(label)}</option>`;
+const btn = (act, id, label, cls = '') => `<button type="button" class="${cls}" data-act="${act}" data-id="${id}">${label}</button>`;
+const table = (head, rows, empty) => rows.length ? `<table><tr>${head.map(c => `<th>${c}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : `<p class="muted">${empty}</p>`;
+const input = (name, label, type = 'text', extra = 'required') => `<label for="${name}">${label}</label><input id="${name}" name="${name}" type="${type}" ${extra}>`;
+const checks = (name, items, on) => `<div class="grid">${items.map(([v, label]) => `<label><input type="checkbox" name="${name}" value="${esc(v)}"${on.includes(v) ? ' checked' : ''}>${esc(label)}</label>`).join('')}</div>`;
+const lineForm = (form, id, placeholder, button, cls = 'alt') => `<form class="row" data-form="${form}" data-id="${id}" style="margin-top:8px"><input class="grow" name="text" aria-label="${placeholder}" placeholder="${placeholder}" required><button class="${cls}">${button}</button></form>`;
+const date = t => new Date(t).toISOString().slice(0, 10);
+const myComplaints = () => '<h2>My complaints <span class="fr">FR-41</span></h2>' + table(['Booking', 'Complaint', 'Status', 'Decision'],
+  S.complaints.filter(c => c.by === me.id).map(c => [c.booking, esc(c.text), c.status, esc(c.decision) || '-']), 'You sent no complaints.');
+
+const SCREENS = {
+  home: {role: 'any', label: 'Services', view: () => h('Home maintenance, from trusted technicians', 'FR-21') +
+    `<p>Describe the problem, compare quotations, book and pay. Services we cover:</p>
+     <div class="grid">${S.categories.map(c => `<div class="card"><h2>${esc(c.name)}</h2><p class="muted">${esc(c.desc)}</p></div>`).join('')}</div>`},
+  login: {role: 'guest', label: 'Log in', view: () => h('Log in', 'FR-01 FR-18') +
+    `<form class="card" data-form="login">${input('email', 'Email', 'email')}${input('pass', 'Password', 'password')}
+     <p id="msg" class="err" role="alert">${demo ? 'This account is suspended. Reason: Repeated false complaints' : ''}</p>
+     <div class="row"><button>Log in</button><a href="#/reset">Forgot password?</a></div></form>
+     <div class="card"><strong>Demo accounts</strong><div class="row" style="margin-top:8px">${btn('as', 1, 'Customer', 'alt')}${btn('as', 2, 'Technician', 'alt')}${btn('as', 4, 'New technician', 'alt')}${btn('as', 5, 'Administrator', 'alt')}</div>
+     <p class="muted">Password for every demo account: demo1234. blocked@demo.test is suspended.</p></div>`},
+  reset: {role: 'guest', label: 'Reset password', view: () => h('Reset a forgotten password', 'FR-19') + (resetFor
+    ? `<form class="card" data-form="newpass"><p class="muted">Link opened from the email to ${esc(resetFor)} (simulated).</p>${input('pass', 'New password (8+ characters, letters and digits)', 'password')}<p><button>Set password</button></p></form>`
+    : `<form class="card" data-form="sendlink">${input('email', 'Your email', 'email')}<p><button>Send reset link</button></p></form>`)},
+  register: {role: 'guest', label: 'Register', view: () => h('Create an account', 'FR-07') + (pending
+    ? `<form class="card" data-form="codes"><p class="muted">Simulated messages: email code <strong>${CODES.email}</strong>, SMS code <strong>${CODES.sms}</strong>.</p>${input('e', 'Code sent to your email')}${input('s', 'Code sent to your phone')}<p><button>Activate account</button></p></form>`
+    : `<form class="card" data-form="register"><label for="role">I am a</label><select id="role" name="role">${opt('customer', 'Customer')}${opt('technician', 'Technician')}</select>
+     ${input('name', 'Full name')}${input('email', 'Email', 'email')}${input('phone', 'Phone number', 'tel', 'required pattern="[0-9]{8,15}"')}${input('pass', 'Password (8+ characters, letters and digits)', 'password')}
+     <p><button>Send verification codes</button></p></form>`)},
+
+  'c-new': {role: 'customer', label: 'New request', view: () => h('Create a service request', 'FR-02 FR-17 FR-15 FR-45') +
+    (me.addresses.length ? `<form class="card" data-form="request"><label for="category">Category</label><select id="category" name="category">${S.categories.map(c => opt(c.id, c.name)).join('')}</select>
+     <label for="desc">Describe the problem</label><textarea id="desc" name="desc" rows="3" required>${demo ? 'Water heater is not heating' : ''}</textarea>
+     <label for="address">Address</label><select id="address" name="address">${me.addresses.map(a => opt(a.id, `${a.street}, ${a.area}`)).join('')}</select>
+     ${input('date', 'Preferred date', 'date', `required min="${day(0)}" value="${day(1)}"`)}<label for="window">Time window</label><select id="window" name="window">${WINDOWS.map(w => opt(w, w, WINDOWS[1])).join('')}</select>
+     ${input('photos', 'Photos (optional: up to 5, JPEG or PNG, 5 MB each)', 'file', 'multiple accept="image/jpeg,image/png"')}
+     <p><button>Send request</button></p></form>` : '<p class="card">Add an address on the Account screen first.</p>') +
+    `<div class="card"><strong>Leak sensor (simulated)</strong><p class="muted">Pretend the sensor at your saved address confirmed a water leak.</p>${btn('leak', 0, 'Simulate a leak', 'bad')}</div>`},
+  'c-quotes': {role: 'customer', label: 'Quotations', view: () => h('Compare quotations', 'FR-12 FR-05 FR-24') +
+    (S.requests.filter(r => r.customer === me.id && r.status === 'Open').map(r => { const all = S.quotes.filter(q => q.request === r.id), open = all.filter(q => q.status === 'Submitted').sort((a, b) => a.price - b.price), old = all.filter(q => q.status === 'Expired').length;
+      return `<div class="card"><h2>${esc(catName(r.category))}: ${esc(r.desc)}</h2><p class="muted">${r.date}, ${r.window}. Sent to ${r.sentTo.length} matching technician(s). ${r.photos.length} photo(s). Quotations expire after 48 hours${old ? `; ${old} expired` : ''}.</p>` +
+      table(['Technician', 'Price (EGP) ▲', 'Rating', 'Arrives', 'Note', ''], open.map(q => [esc(user(q.tech).name), q.price, '★ ' + rating(q.tech), esc(q.eta), esc(q.note), btn('accept', q.id, 'Accept')]), 'No open quotations yet.') + '</div>'; }).join('')
+     || '<p class="muted">You have no open requests.</p>')},
+  'c-bookings': {role: 'customer', label: 'My bookings', view: () => h('My bookings', 'FR-16 FR-08 FR-32 FR-34 FR-03 FR-26 FR-27 FR-13 FR-20') +
+    (S.bookings.filter(b => b.customer === me.id).map(b => { const done = b.status === 'Completed', waiting = done && !b.confirmed && !b.disputed, receipt = S.payments.find(p => p.booking === b.id);
+      return `<div class="card"><div class="row"><strong class="grow">#${b.id} ${esc(find('requests', b.request).desc)}</strong><span class="tag">${b.status}</span><span class="tag">Payment: ${b.payment}</span></div>
+      <p class="muted">${esc(user(b.tech).name)} · EGP ${b.price}</p>
+      <p>${b.status === 'Cancelled' ? '<span class="err">Cancelled</span>' : FLOW.map(s => s === b.status ? `<strong class="ok">● ${s}</strong>` : `<span class="muted">○ ${s}</span>`).join(' → ')}</p>
+      ${b.status === 'Booked' ? btn('cancel', b.id, 'Cancel booking', 'alt') : ''}
+      ${waiting ? `<div class="row">${btn('confirm', b.id, 'Confirm completion')}<span class="muted">or dispute within 48 hours:</span></div>${lineForm('dispute', b.id, 'What is wrong with the work?', 'Dispute', 'bad')}` : ''}
+      ${b.disputed ? '<p class="err">Payment is held until an administrator decides your dispute.</p>' : ''}
+      ${done && b.confirmed && b.payment !== 'Paid' ? `<div class="row"><select id="m${b.id}" aria-label="Payment method">${METHODS.map(m => opt(m, m)).join('')}</select>${btn('pay', b.id, `Pay EGP ${b.price}`)}${btn('decline', b.id, 'Simulate declined payment', 'alt')}</div>` : ''}
+      ${receipt ? `<p class="ok">Receipt: booking #${b.id}, EGP ${receipt.amount}, ${date(receipt.at)}, ${receipt.method}</p>` : ''}
+      ${done && !S.reviews.some(r => r.booking === b.id) ? `<form data-form="review" data-id="${b.id}" class="row" style="margin-top:8px"><select name="stars" aria-label="Rating">${[5, 4, 3, 2, 1].map(n => opt(n, n + ' stars')).join('')}</select><input class="grow" name="text" aria-label="Review" placeholder="Write a review" required><button>Send review</button></form>` : ''}
+      ${lineForm('complaint', b.id, 'Send a complaint about this booking', 'Send complaint')}</div>`; }).join('')
+     || '<p class="muted">No bookings yet.</p>') + myComplaints()},
+
+  't-verify': {role: 'technician', label: 'Verification', view: () => h('Identity verification', 'FR-14') +
+    `<div class="card"><p>Status: <span class="tag">${me.verification}</span> ${me.rejectReason && me.verification === 'Rejected' ? `<span class="err">${esc(me.rejectReason)}</span>` : ''}</p>
+     <p class="muted">You receive service requests only after an administrator approves your identity document.</p>
+     ${me.verification === 'Approved' ? '' : `<form data-form="upload">${input('doc', 'Identity document (JPEG, PNG or PDF, 5 MB)', 'file', 'required accept="image/jpeg,image/png,application/pdf"')}<p><button>Upload for review</button></p></form>`}</div>`},
+  't-services': {role: 'technician', label: 'Services', view: () => h('Services, areas and availability', 'FR-09 FR-25') +
+    `<form class="card" data-form="services"><strong>Service categories</strong>${checks('svc', S.categories.map(c => [c.id, c.name]), me.services)}
+     <h2>Areas served</h2>${checks('area', AREAS.map(a => [a, a]), me.areas)}
+     <h2>Available days</h2>${checks('avail', [0, 1, 2, 3, 4, 5].map(day).map(d => [d, d]), me.availability)}
+     <h2>Time windows</h2>${checks('win', WINDOWS.map(w => [w, w]), me.windows)}<p><button>Save</button></p></form>`},
+  't-requests': {role: 'technician', label: 'Requests', view: () => h('Service requests sent to you', 'FR-15 FR-22 FR-23 FR-24') +
+    (S.requests.filter(r => r.status === 'Open' && r.sentTo.includes(me.id)).map(r => { const q = S.quotes.find(x => x.request === r.id && x.tech === me.id && x.status === 'Submitted');
+      return `<div class="card"><strong>${esc(catName(r.category))}: ${esc(r.desc)}</strong><p class="muted">${esc(user(r.customer).addresses.find(a => a.id === r.address)?.area)} · ${r.date}, ${r.window} · ${r.photos.length} photo(s)</p>` +
+      (q ? `<div class="row"><span class="ok">Quotation sent: EGP ${q.price}, arriving ${esc(q.eta)}</span>${btn('withdraw', q.id, 'Withdraw', 'alt')}</div>`
+         : `<form class="row" data-form="quote" data-id="${r.id}"><input name="price" type="number" min="1" aria-label="Price in EGP" placeholder="Price (EGP)" style="max-width:130px" required><input name="eta" type="time" aria-label="Estimated arrival time" value="13:00" style="max-width:120px" required><input class="grow" name="note" aria-label="Note" placeholder="Note to the customer"><button>Send quotation</button></form>`) + '</div>'; }).join('')
+     || '<p class="card">No open requests for you. Approved technicians receive requests that match their services, areas and time windows.</p>')},
+  't-jobs': {role: 'technician', label: 'My bookings', view: () => h('My bookings', 'FR-06 FR-08 FR-20 FR-41') +
+    (S.bookings.filter(b => b.tech === me.id).map(b => { const r = find('requests', b.request), i = FLOW.indexOf(b.status), c = user(b.customer), a = c.addresses.find(x => x.id === r.address);
+      return `<div class="card"><div class="row"><strong class="grow">#${b.id} ${esc(r.desc)}</strong><span class="tag">${b.status}</span></div>
+      <p class="muted">${esc(c.name)}, ${esc(c.phone)}${a ? ' · ' + esc(`${a.street}, ${a.area}`) : ''} · EGP ${b.price}</p>
+      ${i >= 0 && i < 3 ? btn('advance', b.id, 'Set ' + FLOW[i + 1]) : ''}
+      ${b.status === 'Booked' ? lineForm('tcancel', b.id, 'Reason for cancelling', 'Cancel booking') : ''}
+      ${lineForm('complaint', b.id, 'Send a complaint about this booking', 'Send complaint')}</div>`; }).join('')
+     || '<p class="muted">No bookings yet.</p>') + myComplaints()},
+  't-earnings': {role: 'technician', label: 'Earnings', view: () => { const mine = S.payments.filter(p => find('bookings', p.booking).tech === me.id), sum = f => mine.reduce((a, p) => a + f(p), 0);
+    return h('Earnings and reviews', 'FR-30 FR-28 FR-29 FR-31') + `<div class="grid">${[['Paid by customers', sum(p => p.amount)], ['Commission deducted', sum(p => p.commission)], ['Waiting for payout', sum(p => p.paidOut ? 0 : p.amount - p.commission)], ['Paid out', S.payouts.filter(p => p.tech === me.id).reduce((a, p) => a + p.amount, 0)]]
+      .map(([k, v]) => `<div class="card"><span class="muted">${k} (EGP)</span><h1>${v}</h1></div>`).join('')}</div><h2>Payments</h2>` +
+      table(['Booking', 'Amount', 'Commission', 'Yours', 'Payout'], mine.map(p => [p.booking, p.amount, p.commission, p.amount - p.commission, p.paidOut ? 'Sent' : 'Next weekly run']), 'No payments yet.') +
+      `<h2>Published reviews · rating ★ ${rating(me.id)}</h2>` + table(['Rating', 'Review'], S.reviews.filter(r => r.tech === me.id && r.approved).map(r => ['★ ' + r.rating, esc(r.text)]), 'No published reviews yet.'); }},
+
+  'a-verify': {role: 'admin', label: 'Verify', view: () => h('Verify technicians', 'FR-35') +
+    (S.users.filter(u => u.role === 'technician' && u.verification === 'Pending' && u.idDoc).map(t => `<div class="card"><strong>${esc(t.name)}</strong> <span class="muted">${esc(t.email)} · document: ${esc(t.idDoc)}</span>
+     <div class="row" style="margin-top:8px">${btn('approve', t.id, 'Approve')}</div>${lineForm('reject', t.id, 'Reason for rejection', 'Reject', 'bad')}</div>`).join('') || '<p class="muted">No technicians are waiting.</p>')},
+  'a-users': {role: 'admin', label: 'Users', view: () => h('Manage user accounts', 'FR-36 FR-37') +
+    table(['Name', 'Role', 'Status', 'Action'], S.users.filter(u => u.role !== 'admin' && u.status !== 'Deleted').map(u => [esc(u.name), u.role, u.status === 'Active' ? '<span class="ok">Active</span>' : `<span class="err">Suspended</span><br><span class="muted">${esc(u.reason)}</span>`,
+      u.status === 'Active' ? lineForm('suspend', u.id, 'Reason', 'Suspend', 'bad') : btn('reactivate', u.id, 'Reactivate', 'alt')]), 'No users.') +
+    `<form class="card" data-form="admin"><strong>New administrator</strong>${input('name', 'Full name')}${input('email', 'Email', 'email')}${input('phone', 'Phone number', 'tel')}${input('pass', 'Password', 'password')}<p><button>Create administrator</button></p></form>`},
+  'a-categories': {role: 'admin', label: 'Categories', view: () => h('Manage service categories', 'FR-38') +
+    S.categories.map(c => `<form class="card row" data-form="category" data-id="${c.id}"><input name="name" aria-label="Name" value="${esc(c.name)}" required style="max-width:190px"><input class="grow" name="desc" aria-label="Description" value="${esc(c.desc)}"><button>Save</button>${btn('delcat', c.id, 'Remove', 'alt')}</form>`).join('') +
+    `<form class="card row" data-form="category" data-id="0"><input name="name" aria-label="New category" placeholder="New category" required style="max-width:190px"><input class="grow" name="desc" aria-label="New description" placeholder="Description"><button>Add</button></form>`},
+  'a-moderation': {role: 'admin', label: 'Complaints & reviews', view: () => h('Complaints and reviews', 'FR-40 FR-42') + '<h2>Complaints</h2>' +
+    (S.complaints.map(c => `<div class="card"><div class="row"><span class="grow">${esc(c.text)} <span class="muted">(booking ${c.booking}, ${esc(user(c.by).name)}${c.dispute ? ', completion dispute: payment held' : ''})</span></span><span class="tag">${c.status}</span></div>` +
+      (c.status === 'Open' ? lineForm('decide', c.id, 'Your decision', 'Resolve', '') : `<p>Decision: ${esc(c.decision)}</p>`) + '</div>').join('') || '<p class="muted">No complaints.</p>') +
+    '<h2>Reviews waiting for approval (decide within 48 hours)</h2>' + table(['Technician', 'Rating', 'Review', 'Decision'], S.reviews.filter(r => !r.approved && !r.rejected).map(r => [esc(user(r.tech).name), '★ ' + r.rating, esc(r.text), btn('publish', r.id, 'Approve') + lineForm('rejectreview', r.id, 'Reason for rejection', 'Reject', 'bad')]), 'Nothing waiting.')},
+  'a-reports': {role: 'admin', label: 'Reports', view: () => h('Bookings and reports', 'FR-39 FR-28') +
+    `<div class="grid">${[['Service requests', S.requests.length], ['Bookings', S.bookings.length], ['Payments (EGP)', S.payments.reduce((a, p) => a + p.amount, 0)], ['Commission revenue (EGP)', S.payments.reduce((a, p) => a + p.commission, 0)], ['Open complaints', S.complaints.filter(c => c.status === 'Open').length]]
+      .map(([k, v]) => `<div class="card"><span class="muted">${k}</span><h1>${v}</h1></div>`).join('')}</div>
+     <form class="card row" data-form="commission" style="margin-top:12px"><label for="pct">Platform commission (%)</label><input id="pct" name="pct" type="number" min="0" max="50" step="0.5" value="${S.commission}" style="max-width:100px" required><button>Save</button></form><h2>All bookings</h2>` +
+    table(['Booking', 'Customer', 'Technician', 'Price', 'Status', 'Payment'], S.bookings.map(b => [b.id, esc(user(b.customer).name), esc(user(b.tech).name), 'EGP ' + b.price, b.status, b.payment]), 'No bookings.')},
+
+  account: {role: 'user', label: 'Account', view: () => h('My account', 'FR-04 FR-43 FR-44') +
+    `<form class="card" data-form="profile">${input('name', 'Full name', 'text', `required value="${esc(me.name)}"`)}${input('phone', 'Phone number', 'tel', `required value="${esc(me.phone)}"`)}<p><button>Save profile</button></p></form>` +
+    (me.role === 'customer' ? `<h2>Saved addresses</h2>${me.addresses.map(a => `<form class="card row" data-form="address" data-id="${a.id}"><select name="area" aria-label="Area">${AREAS.map(x => opt(x, x, a.area)).join('')}</select><input class="grow" name="street" aria-label="Street" value="${esc(a.street)}" required><button>Save</button>${btn('deladdr', a.id, 'Delete', 'alt')}</form>`).join('')}
+     <form class="card row" data-form="address" data-id="0"><select name="area" aria-label="New area">${AREAS.map(x => opt(x, x)).join('')}</select><input class="grow" name="street" aria-label="New street" placeholder="Street and building" required><button>Add address</button></form>` : '') +
+    `<div class="card row">${btn('export', 0, 'Download my data (JSON)', 'alt')}${me.role === 'admin' ? '' : btn('delete', 0, 'Delete my account', 'bad')}</div>`},
+  notes: {role: 'user', label: 'Notifications', view: () => h('Notifications', 'FR-11 FR-33') +
+    table(['In the platform', 'Email Service (simulated)'], S.notes.filter(n => n.to === me.id).map(n => [esc(n.text), 'Sent to ' + esc(me.email)]), 'No notifications.')}
+};
+
+// FR-10: a screen is reachable only by its role
+const allowed = k => { const r = SCREENS[k]?.role; return r === 'any' || (r === 'guest' && !me) || (r === 'user' && !!me) || (!!me && r === me.role); };
+const START = {customer: 'c-new', technician: 't-requests', admin: 'a-verify'};
+
+function render() {
+  tick();
+  let k = location.hash.slice(2) || 'home';
+  if (!allowed(k)) k = me ? START[me.role] : 'login';
+  document.getElementById('nav').innerHTML = Object.entries(SCREENS).filter(([n]) => allowed(n) && n !== 'reset' && !(me && n === 'home' && me.role !== 'customer'))
+    .map(([n, s]) => `<a href="#/${n}" class="${n === k ? 'on' : ''}">${s.label}${n === 'notes' ? ` (${S.notes.filter(x => x.to === me.id).length})` : ''}</a>`).join('');
+  document.getElementById('who').innerHTML = me ? `<span>${esc(me.name)} · ${me.role}</span>${btn('logout', 0, 'Log out', 'alt')}` : `<span>Guest</span>`;
+  document.getElementById('app').innerHTML = SCREENS[k].view();
+  document.getElementById('clock').innerHTML = demo ? '' : `<div class="card row"><span class="muted grow">Demo clock (Time actor): ${Math.round(S.clock / DAY)} day(s) ahead</span>${btn('later', 2, '+48 hours', 'alt')}${btn('later', 7, '+7 days', 'alt')}${btn('wipe', 0, 'Reset demo data', 'alt')}</div>`;
+}
+let timer;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(timer); timer = setTimeout(() => t.style.display = 'none', 3500); }
+const go = k => { if (location.hash === '#/' + k) render(); else location.hash = '#/' + k; };
+const enter = u => { me = u; if (!demo) sessionStorage.setItem('hmspUser', u.id); go(START[u.role]); };
+const leave = () => { me = null; sessionStorage.removeItem('hmspUser'); go('home'); };
+const method = id => document.getElementById('m' + id).value;
+
+const ACTIONS = {
+  as: id => enter(login(user(id).email, 'demo1234')),
+  logout: leave,
+  wipe: () => { S = seed(); me = null; toast('Demo data reset.'); go('home'); },
+  later: days => { S.clock += days * DAY; toast(`Time moved forward ${days === 2 ? '48 hours' : '7 days'}.`); },
+  accept: id => { acceptQuote(id); toast('Booking created.'); go('c-bookings'); },
+  cancel: id => cancel(me.id, id), advance: id => nextStatus(me.id, id), withdraw: id => withdraw(me.id, id),
+  confirm: id => { confirmDone(me.id, id); toast('Completion confirmed. You can pay now.'); },
+  pay: id => { pay(id, method(id), true); toast('Payment approved.'); }, decline: id => pay(id, method(id), false),
+  leak: () => { const r = leak(me.id); toast(`Plumbing request sent to ${r.sentTo.length} technician(s).`); go('c-quotes'); },
+  deladdr: id => { if (S.requests.some(r => r.address === id)) fail('This address is used by a request.'); me.addresses = me.addresses.filter(a => a.id !== id); },
+  approve: id => { user(id).verification = 'Approved'; notify(id, 'Your account is approved. Set your services, areas and time windows.'); },
+  reactivate: id => { user(id).status = 'Active'; user(id).reason = ''; },
+  delcat: id => { if (S.requests.some(r => r.category === id)) fail('This category has requests and cannot be removed.'); S.categories = S.categories.filter(c => c.id !== id); },
+  publish: id => moderate(id, true),
+  export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(exportData(me), null, 2)], {type: 'application/json'})); a.download = 'my-hmsp-data.json'; a.click(); },
+  delete: () => { if (!window.confirm('Delete your account?')) return; deleteAccount(me); toast('Account deleted.'); leave(); }
+};
+const FORMS = {
+  login: d => enter(login(d.get('email'), d.get('pass'))),
+  register: d => { const data = Object.fromEntries(d); checkAccount(data); pending = data; toast('Codes sent by email and SMS (simulated).'); },
+  codes: d => { const u = register(pending, d.get('e'), d.get('s')); pending = null; enter(u); },
+  sendlink: d => { const u = S.users.find(x => x.email === d.get('email').trim().toLowerCase()); if (u) resetFor = u.email; toast('If the email exists, a reset link was sent (simulated).'); },
+  newpass: d => { if (!strong(d.get('pass'))) fail('Use 8 or more characters with letters and digits.'); S.users.find(u => u.email === resetFor).pass = d.get('pass'); resetFor = ''; toast('Password changed.'); go('login'); },
+  request: d => { const r = createRequest(me.id, {category: +d.get('category'), desc: d.get('desc'), address: +d.get('address'), date: d.get('date'), window: d.get('window'),
+      photos: checkFiles(d.getAll('photos').filter(f => f.name), ['image/jpeg', 'image/png'], 5)});
+    toast(`Request sent to ${r.sentTo.length} matching technician(s).`); go('c-quotes'); },
+  review: (d, id) => { review(me.id, id, +d.get('stars'), d.get('text')); toast('Review sent. It appears after an administrator approves it.'); },
+  complaint: (d, id) => { complain(me.id, id, d.get('text')); toast('Complaint sent.'); },
+  dispute: (d, id) => { dispute(me.id, id, d.get('text')); toast('Dispute sent. Payment is held.'); },
+  tcancel: (d, id) => { cancel(me.id, id, d.get('text')); toast('Booking cancelled. The request is open again.'); },
+  profile: d => { if (S.users.some(u => u !== me && u.phone === d.get('phone'))) fail('This phone number is already used.'); me.name = d.get('name'); me.phone = d.get('phone'); toast('Profile saved.'); },
+  address: (d, id) => { const a = me.addresses.find(x => x.id === id); const v = {area: d.get('area'), street: d.get('street')};
+    if (a) Object.assign(a, v); else me.addresses.push({id: S.next++, ...v}); toast('Address saved.'); },
+  upload: d => { [me.idDoc] = checkFiles([d.get('doc')], ['image/jpeg', 'image/png', 'application/pdf'], 1); me.verification = 'Pending'; toast('Document uploaded. An administrator will review it.'); },
+  services: d => { Object.assign(me, {services: d.getAll('svc').map(Number), areas: d.getAll('area'), availability: d.getAll('avail'), windows: d.getAll('win')}); toast('Saved.'); },
+  quote: (d, id) => { submitQuote(me.id, id, +d.get('price'), d.get('eta'), d.get('note')); toast('Quotation sent.'); },
+  reject: (d, id) => { Object.assign(user(id), {verification: 'Rejected', rejectReason: d.get('text')}); notify(id, 'Verification rejected: ' + d.get('text')); },
+  suspend: (d, id) => suspend(id, d.get('text')),
+  admin: d => { createAdmin(me, Object.fromEntries(d)); toast('Administrator created.'); },
+  category: (d, id) => { const v = {name: d.get('name'), desc: d.get('desc')}; const c = find('categories', id); if (c) Object.assign(c, v); else S.categories.push({id: S.next++, ...v}); toast('Saved.'); },
+  commission: d => { S.commission = +d.get('pct'); toast('Commission saved.'); },
+  decide: (d, id) => resolve(id, d.get('text')),
+  rejectreview: (d, id) => moderate(id, false, d.get('text'))
+};
+
+function run(fn) {
+  try { fn(); save(); render(); }
+  catch (e) { save(); render(); toast(e.message); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) run(() => ACTIONS[b.dataset.act](+b.dataset.id)); });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, data = new FormData(f), id = +f.dataset.id;
+  // keep the typed values when the action is refused
+  try { FORMS[f.dataset.form](data, id); save(); render(); }
+  catch (err) { save(); const m = f.querySelector('#msg'); if (m) m.textContent = err.message; toast(err.message); }
+});
+window.addEventListener('hashchange', render);
+
+/* ---------- start, demo screenshots (?demo=screen) and self-test (?selftest) ---------- */
+function selftest() {
+  const throws = f => { try { f(); return false; } catch { return true; } };
+  const fresh = () => { S = seed(); };
+  const newUser = {role: 'customer', name: 'x', email: 'x@demo.test', phone: '999999999', pass: 'abcd1234'};
+  const tests = {
+    'suspended account cannot log in': () => throws(() => login('blocked@demo.test', 'demo1234')),
+    'five wrong passwords lock the account': () => { for (let i = 0; i < 5; i++) throws(() => login('customer@demo.test', 'no')); return throws(() => login('customer@demo.test', 'demo1234')); },
+    'duplicate email refused': () => throws(() => register({...newUser, email: 'customer@demo.test'}, CODES.email, CODES.sms)),
+    'wrong one-time code does not activate': () => throws(() => register(newUser, '0000', CODES.sms)) && register(newUser, CODES.email, CODES.sms).id > 0,
+    'unapproved technician is not matched': () => !matches(S.requests[0]).some(t => t.id === 4),
+    'technician is not matched outside their time windows': () => !matches({...S.requests[0], window: WINDOWS[2]}).some(t => t.id === 3),
+    'quotation expires after 48 hours': () => { S.clock = 3 * DAY; return throws(() => acceptQuote(31)); },
+    'withdrawn quotation cannot be accepted': () => { withdraw(2, 31); return throws(() => acceptQuote(31)); },
+    'second quotation cannot be accepted': () => { acceptQuote(31); return throws(() => acceptQuote(32)); },
+    'no payment before confirmation': () => throws(() => pay(41, METHODS[0], true)),
+    'payment opens after 48 hours without a dispute': () => { S.clock = 3 * DAY; pay(41, METHODS[1], true); return find('bookings', 41).payment === 'Paid'; },
+    'declined payment is recorded as Failed': () => throws(() => pay(44, METHODS[0], false)) && find('bookings', 44).payment === 'Failed',
+    'commission is deducted': () => { pay(44, METHODS[0], true); return S.payments.at(-1).commission === 50; },
+    'weekly payout is sent after commission': () => { S.clock = 8 * DAY; tick(); return S.payouts[0].amount === 135; },
+    'dispute holds the payment until resolved': () => { dispute(1, 41, 'x'); const held = throws(() => pay(41, METHODS[0], true)); resolve(S.complaints.at(-1).id, 'ok'); pay(41, METHODS[0], true); return held; },
+    'technician must give a reason to cancel': () => throws(() => cancel(2, 42)),
+    'technician cancellation reopens the request': () => { cancel(2, 42, 'ill'); return find('requests', 24).status === 'Open'; },
+    'customer cancellation closes the request': () => { cancel(1, 42); return find('requests', 24).status === 'Closed'; },
+    'no cancellation after On the Way': () => { nextStatus(2, 42); return throws(() => cancel(1, 42)); },
+    'one review per booking': () => { review(1, 41, 5, 'ok'); return throws(() => review(1, 41, 4, 'again')); },
+    'rejecting a review needs a reason': () => throws(() => moderate(61, false)),
+    'complaint only on own booking': () => throws(() => complain(6, 41, 'x')),
+    'suspension cancels open bookings': () => { suspend(2, 'x'); return find('bookings', 42).status === 'Cancelled'; },
+    'only an administrator creates administrators': () => throws(() => createAdmin(user(1), newUser)),
+    'no account deletion with an unpaid booking': () => throws(() => deleteAccount(user(1))),
+    'export leaves out the password': () => !('pass' in exportData(user(1)).profile),
+    'leak creates a plumbing request': () => leak(1).category === 1,
+    'too many photos refused': () => throws(() => checkFiles(Array(6).fill({type: 'image/png', size: 1}), ['image/png'], 5))
+  };
+  const bad = Object.entries(tests).filter(([, test]) => { fresh(); try { return !test(); } catch { return true; } }).map(([n]) => n);
+  document.body.textContent = bad.length ? 'SELFTEST FAIL: ' + bad.join('; ') : `SELFTEST PASS: ${Object.keys(tests).length} checks`;
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has('selftest')) selftest();
+else {
+  const shot = q.get('demo');
+  if (shot) {
+    demo = true; S = seed();
+    const who = {'c-': 1, 't-': shot === 't-verify' ? 4 : 2, 'a-': 5}[shot.slice(0, 2)] ?? (['account', 'notes'].includes(shot) ? 1 : 0);
+    me = who ? user(who) : null;
+    location.hash = '#/' + shot;
+  } else {
+    try { S = JSON.parse(localStorage.getItem('hmsp3')) || seed(); } catch { S = seed(); }
+    me = user(+sessionStorage.getItem('hmspUser')) || null;
+  }
+  render();
+}
+</script>
+</body>
+</html>
