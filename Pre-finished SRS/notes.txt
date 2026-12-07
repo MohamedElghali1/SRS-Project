@@ -1,0 +1,2 @@
+1- still need actors relationship
+2- solution for conflict+overlapping + new functional req+ intereaction matrix after
