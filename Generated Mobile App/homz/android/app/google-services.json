@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "277021119600",
+    "project_id": "homz-app-21093b",
+    "storage_bucket": "homz-app-21093b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:277021119600:android:b98098bc650325d718d0b5",
+        "android_client_info": {
+          "package_name": "com.homz.homz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAdXIsuMs6ojF8sfdx2IX08XHjQ3FsAARw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
