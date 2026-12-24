@@ -1,6 +1,7 @@
 // FR-19: add, edit, remove and restore the service categories.
 // Edaret el categories: zawwed, 3addel, sheel, w raga3
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/data/models.dart';
 import '../../core/data/validators.dart';
@@ -17,7 +18,7 @@ class CategoriesTab extends StatefulWidget {
 }
 
 // El sho8l beta3 el tab
-class _CategoriesTabState extends State<CategoriesTab> {
+class _CategoriesTabState extends State<CategoriesTab> with LiveData {
   // Da mofta7 el form, beh bne3raf law kol el 5anat maktooba sa7
   final _formKey = GlobalKey<FormState>();
   final nameController = TextEditingController();
@@ -119,6 +120,7 @@ class _CategoriesTabState extends State<CategoriesTab> {
                 // Mabnemsa7hash, bne5abbeeha bas. El talabat el 2adeema lessa
                 // me7tagaha
                 category.active = !category.active;
+                saveCategoryDocument(category);
               });
             },
             child: Text(category.active ? 'Remove' : 'Restore'),

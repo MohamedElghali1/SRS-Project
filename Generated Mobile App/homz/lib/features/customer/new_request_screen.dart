@@ -1,6 +1,7 @@
 // FR-05: post a service request with a category, description, day and photo.
 // Shashet talab gedeed: category, el moshkela, el yom, w soora
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/data/models.dart';
 import '../../core/data/validators.dart';
@@ -20,7 +21,7 @@ class NewRequestScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _NewRequestScreenState extends State<NewRequestScreen> {
+class _NewRequestScreenState extends State<NewRequestScreen> with LiveData {
   // Da mofta7 el form, beh bne3raf law kol el 5anat maktooba sa7
   final _formKey = GlobalKey<FormState>();
   final descriptionController = TextEditingController();

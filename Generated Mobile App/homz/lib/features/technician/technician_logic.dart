@@ -1,6 +1,7 @@
 // What a technician can do.
 // Kol elly el technician ye2dar ye3melo
 import '../../core/data/app_data.dart';
+import '../../core/data/database.dart';
 import '../../core/data/models.dart';
 
 // Open requests in the category of the technician.
@@ -45,9 +46,12 @@ void sendQuotation(
   if (old != null) {
     old.price = price;
     old.note = note;
+    saveQuotation(old);
   // Awel mara: se3r gedeed
   } else {
-    request.quotations.add(Quotation(request, technician, price, note));
+    final quotation = Quotation(request, technician, price, note);
+    request.quotations.add(quotation);
+    saveQuotation(quotation);
   }
   // Ne2ool lel customer
   notify(
@@ -63,4 +67,6 @@ void uploadId(AppUser technician, ServiceCategory category, String photo) {
   technician.idPhoto = photo;
   // Yerga3 Pending 3ashan el admin yshofha
   technician.approval = 'Pending';
+  saveIdPhoto(technician);
+  saveUser(technician);
 }

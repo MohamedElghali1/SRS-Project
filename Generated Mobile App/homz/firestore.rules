@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function email() { return request.auth.token.email; }
+    function me() { return get(/databases/$(database)/documents/users/$(email())).data; }
+    // Has a profile and is not suspended
+    function member() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(email()))
+        && me().active == true;
+    }
+    function admin() { return member() && me().role == 'Administrator'; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /users/{id} {
+      allow get: if signedIn() && email() == id;
+      allow read: if member();
+      // A new user can never make themselves an administrator
+      allow create: if admin() || (signedIn() && email() == id
+        && request.auth.token.email_verified
+        && request.resource.data.role in ['Customer', 'Technician']
+        && request.resource.data.active == true
+        && request.resource.data.approval == 'Pending');
+      // Nobody can approve or unsuspend themselves
+      allow update: if admin() || (member() && email() == id
+        && changed().hasOnly(['name', 'phone', 'address', 'categoryId', 'approval', 'hasId'])
+        && (!changed().hasAny(['approval', 'categoryId', 'hasId'])
+            || request.resource.data.approval == 'Pending'));
+    }
+
+    match /ids/{id} {
+      allow read: if admin() || (member() && resource.data.email == email());
+      allow write: if admin() || (member() && email() == id
+        && request.resource.data.email == id);
+    }
+
+    match /categories/{id} {
+      allow read: if member();
+      allow write: if admin();
+    }
+
+    match /requests/{id} {
+      allow read: if member();
+      allow create: if admin() || (member()
+        && request.resource.data.customer == email()
+        && request.resource.data.quotations.size() == 0);
+      // An approved technician can change only their own price
+      allow update: if admin() || (member()
+        && me().role == 'Technician' && me().approval == 'Approved'
+        && changed().hasOnly(['quotations'])
+        && request.resource.data.quotations.diff(resource.data.quotations)
+             .affectedKeys().hasOnly([email()])
+        && !exists(/databases/$(database)/documents/bookings/$(id)));
+    }
+
+    match /bookings/{id} {
+      function job() { return get(/databases/$(database)/documents/requests/$(id)).data; }
+      allow read: if member();
+      // The customer accepts a price that the technician really sent
+      allow create: if admin() || (member()
+        && request.resource.data.customer == email()
+        && job().customer == email()
+        && request.resource.data.price
+             == job().quotations[request.resource.data.technician].price
+        && request.resource.data.status == 'Booked'
+        && request.resource.data.paid == false
+        && request.resource.data.rating == null);
+      allow update: if admin()
+        // Technician: one step forward
+        || (member() && resource.data.technician == email()
+          && changed().hasOnly(['status'])
+          && [resource.data.status, request.resource.data.status] in
+             [['Booked', 'On the Way'], ['On the Way', 'In Progress'],
+              ['In Progress', 'Completed']])
+        // Customer: cancel, or pay and rate a finished job
+        || (member() && resource.data.customer == email()
+          && ((changed().hasOnly(['status'])
+                && resource.data.status == 'Booked'
+                && request.resource.data.status == 'Cancelled')
+            || (changed().hasOnly(['paid', 'rating', 'review'])
+                && resource.data.status == 'Completed')));
+    }
+
+    match /complaints/{id} {
+      allow read: if admin() || (member() && resource.data.customer == email());
+      allow create: if member() && request.resource.data.customer == email()
+        && request.resource.data.decision == '';
+      allow update: if admin();
+    }
+
+    match /notifications/{id} {
+      allow read: if member() && resource.data.user == email();
+      allow create: if member();
+    }
+  }
+}

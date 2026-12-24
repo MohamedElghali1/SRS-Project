@@ -1,6 +1,7 @@
 // FR-11: the list of bookings. The customer and the technician use this tab.
 // Tab el 7ogozat, lel customer w el technician
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/widgets/app_widgets.dart';
 import 'booking_card.dart';
@@ -17,7 +18,7 @@ class BookingsTab extends StatefulWidget {
 }
 
 // El sho8l beta3 el tab
-class _BookingsTabState extends State<BookingsTab> {
+class _BookingsTabState extends State<BookingsTab> with LiveData {
   // build hya elly betersem el shasha, w beteshta8al tany ma3 kol setState
   @override
   Widget build(BuildContext context) {

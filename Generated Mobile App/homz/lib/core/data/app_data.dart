@@ -1,8 +1,8 @@
-// All the data of the app, stored in lists. The lists start again with the
-// demo data every time the app starts.
-// Da el "database" beta3etna: lists 3adeya. Lama el app ye2fel kol 7aga btergaa
-// zay el awel
+// All the data of the app, in lists. database.dart fills the lists from
+// Firestore and saves the changes.
+// El lists di noskha men el database
 import 'models.dart';
+import 'database.dart';
 
 // Kol list feeha no3 wa7ed men el objects. [] = btebda2 fadya
 List<AppUser> users = [];
@@ -50,7 +50,9 @@ AppUser? findUser(String email) {
 // Bte3mel resala gedeeda le user mo3ayan
 void notify(AppUser user, String text) {
   // add = zawwed fe a5er el list
-  notifications.add(AppNotification(user, text));
+  final notification = AppNotification(user, text);
+  notifications.add(notification);
+  saveNotification(notification);
 }
 
 // FR-15: tell the customer and the technician that a booking changed.
@@ -162,11 +164,10 @@ void loadDemoData() {
   // El customer beta3 el demo
   final sara = AppUser('Sara Adel', 'sara@example.com', 'Customer',
       '0101 234 5678', '12 Abbas El Akkad, Nasr City');
-  // El admin beta3 el demo
-  final admin = AppUser('Site Admin', 'admin@example.com', 'Administrator',
-      '', '');
-  // Nebda2 el list b Sara w el admin
-  users = [sara, admin];
+  // El admin mesh hena: bye3mel fel Firebase console (shoof README)
+  users = [sara];
+  requests = [];
+  bookings = [];
 
   // 5 technicians. El function bte3melhom w tzawwedhom fel list
   final omar = addDemoTechnician('Omar Hassan', 'omar', plumbing);

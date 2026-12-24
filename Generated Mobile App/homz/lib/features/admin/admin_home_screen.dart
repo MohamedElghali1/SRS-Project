@@ -1,6 +1,7 @@
 // The main screen of the administrator, with four tabs and settings.
 // El shasha el asaseya lel admin: 4 tabs w settings
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../booking/booking_card.dart';
@@ -20,7 +21,7 @@ class AdminHomeScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _AdminHomeScreenState extends State<AdminHomeScreen> {
+class _AdminHomeScreenState extends State<AdminHomeScreen> with LiveData {
   // 0 dashboard, 1 el nas, 2 shakawy, 3 categories, 4 profile
   int tab = 0;
 
@@ -193,6 +194,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               setState(() {
                 // ! bte2leb: sha8al yeb2a waqef w el 3aks
                 user.active = !user.active;
+                saveUser(user);
               });
             },
             child: Text(user.active ? 'Suspend' : 'Reactivate'),

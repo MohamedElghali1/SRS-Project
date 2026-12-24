@@ -1,6 +1,7 @@
 // FR-21: read a complaint and write the decision.
 // El admin bye2ra el shakwa w yektob 2araro
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/models.dart';
 import '../../core/data/validators.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -20,7 +21,7 @@ class ComplaintScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _ComplaintScreenState extends State<ComplaintScreen> {
+class _ComplaintScreenState extends State<ComplaintScreen> with LiveData {
   // Da mofta7 el form, beh bne3raf law kol el 5anat maktooba sa7
   final _formKey = GlobalKey<FormState>();
   final decisionController = TextEditingController();

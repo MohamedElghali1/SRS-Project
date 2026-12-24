@@ -1,6 +1,7 @@
 // What a customer can do with requests and quotations.
 // Kol elly el customer ye2dar ye3melo. Mafeesh shakl hena, el 2awaneen bas
 import '../../core/data/app_data.dart';
+import '../../core/data/database.dart';
 import '../../core/data/models.dart';
 
 // The requests of a customer that do not have a booking yet.
@@ -22,6 +23,7 @@ List<ServiceRequest> openRequestsOf(AppUser customer) {
 void postRequest(ServiceRequest request) {
   // Ne7faz el talab
   requests.add(request);
+  saveNewRequest(request);
   // El technicians beto3 nafs el category bas
   for (var technician in approvedTechnicians(request.category)) {
     notify(
@@ -66,12 +68,14 @@ List<Quotation> sortedQuotations(ServiceRequest request, String sortBy) {
 // FR-09: accepting a quotation creates the booking.
 // Lama el customer y2bal se3r. Di ahamm function 3and Ghali
 Booking acceptQuotation(Quotation quotation) {
-  // Ne3mel 7agz, raqamo = 3adad el 7ogozat + 1
-  final booking = Booking(bookings.length + 1, quotation);
+  // Raqam men el wa2t, 3ashan telephonen mayakhdoosh nafs el raqam
+  final number = DateTime.now().millisecondsSinceEpoch % 1000000;
+  final booking = Booking(number, quotation);
   // Ne7fazo
   bookings.add(booking);
   // Nerbot el talab bel 7agz, keda el talab ma2fool
   quotation.request.booking = booking;
+  saveBooking(booking);
   // Ne2ool lel etneen
   notifyBoth(booking, 'created with the status Booked.');
   // Neraga3o 3ashan el shasha tefta7o

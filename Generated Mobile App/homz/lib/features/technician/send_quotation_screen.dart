@@ -1,6 +1,7 @@
 // FR-07: the technician reads a request and sends a price.
 // El technician bye2ra el talab w yeb3at se3ro
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/data/models.dart';
 import '../../core/data/validators.dart';
@@ -22,7 +23,7 @@ class SendQuotationScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _SendQuotationScreenState extends State<SendQuotationScreen> {
+class _SendQuotationScreenState extends State<SendQuotationScreen> with LiveData {
   // Da mofta7 el form, beh bne3raf law kol el 5anat maktooba sa7
   final _formKey = GlobalKey<FormState>();
   // Controller lel se3r w wa7ed lel mola7za

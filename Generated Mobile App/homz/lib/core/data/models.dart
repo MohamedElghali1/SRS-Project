@@ -4,6 +4,8 @@
 // Class wa7da lel 3 anwa3: customer, technician, admin. El role howa elly
 // byfarra2
 class AppUser {
+  // Firestore: document id and creation time
+  int createdAt = 0;
   // El 7agat di 3and ay user
   String name;
   String email;
@@ -28,6 +30,9 @@ class AppUser {
 
 // No3 el sho8l: sebaka, kahraba, takyeef...
 class ServiceCategory {
+  // Firestore: document id and creation time
+  String id = '';
+  int createdAt = 0;
   String name;
   // Emoji zay 🚰
   String icon;
@@ -40,6 +45,9 @@ class ServiceCategory {
 
 // El talab elly el customer byenazelo
 class ServiceRequest {
+  // Firestore: document id and creation time
+  String id = '';
+  int createdAt = 0;
   // Bn7ot el user kolo hena mesh esmo bas
   AppUser customer;
   ServiceCategory category;
@@ -93,6 +101,8 @@ class Quotation {
 
 // El 7agz, byet3emel lama el customer y2bal se3r
 class Booking {
+  // Firestore: document id and creation time
+  int createdAt = 0;
   int number;
   // Menha bnewsal lel technician w el talab w el customer
   Quotation quotation;
@@ -111,6 +121,9 @@ class Booking {
 
 // Shakwa 3ala 7agz
 class Complaint {
+  // Firestore: document id and creation time
+  String id = '';
+  int createdAt = 0;
   Booking booking;
   String text;
   // Fadya = el admin lessa marradsh

@@ -1,8 +1,8 @@
 // FR-01: after verifying the email, a new user chooses a role and a name.
 // El user el gedeed hena bye5tar howa customer wala technician w yektob esmo
 import 'package:firebase_auth/firebase_auth.dart';
+import '../../core/data/database.dart';
 import 'package:flutter/material.dart';
-import '../../core/data/app_data.dart';
 import '../../core/data/models.dart';
 import '../../core/data/validators.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -46,8 +46,8 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
     if (!_formKey.currentState!.validate()) {
       return;
     }
-    // Ne3mel AppUser gedeed w n7otto fel list
-    users.add(
+    // Ne3mel AppUser gedeed w ne7fazo fel database
+    saveUser(
       AppUser(
         // .text = el kalam elly maktoob, trim() betsheel el masafat
         nameController.text.trim(),

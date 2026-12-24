@@ -1,6 +1,7 @@
 // One booking: its steps, payment, review and complaints.
 // Shashet 7agz wa7ed: el 5atawat, el daf3, el ta2yeem, w el shakawy
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/data/models.dart';
 import '../../core/data/validators.dart';
@@ -21,7 +22,7 @@ class BookingScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _BookingScreenState extends State<BookingScreen> {
+class _BookingScreenState extends State<BookingScreen> with LiveData {
   // Formeen: wa7ed lel card w wa7ed lel shakwa. Kol wa7ed leeh mofta7
   final _cardKey = GlobalKey<FormState>();
   final _complaintKey = GlobalKey<FormState>();

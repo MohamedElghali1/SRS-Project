@@ -2,6 +2,7 @@
 // logout change the screen automatically.
 // Da bawab el app: byshoof meen da5el w yeftahlo el shasha beta3to
 import 'package:firebase_auth/firebase_auth.dart';
+import '../core/data/database.dart';
 import 'package:flutter/material.dart';
 import '../core/data/app_data.dart';
 import '../core/data/models.dart';
@@ -23,7 +24,7 @@ class AuthGate extends StatefulWidget {
 }
 
 // Hena el sho8l el 7a2i2i beta3 el bawab
-class _AuthGateState extends State<AuthGate> {
+class _AuthGateState extends State<AuthGate> with LiveData {
   // The verify and setup screens call this when they finish.
   // Shashet el verify w el setup byendaho di lama ye5allaso
   void refresh() {
@@ -52,12 +53,34 @@ class _AuthGateState extends State<AuthGate> {
         final User? user = FirebaseAuth.instance.currentUser;
         // Mafeesh 7ad da5el? Yeb2a shashet el welcome
         if (user == null) {
+          stopDatabase();
           return const WelcomeScreen();
         }
 
-        // Firebase knows the email. Our own list knows the role.
-        // Firebase ye3raf el email bas. Hena bendawar 3al shakhs da fel list
-        // beta3etna
+        // Ebda2 2ra2et el bayanat men Firestore
+        startDatabase(user.email ?? '');
+        if (!databaseReady) {
+          return Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
+                  if (databaseError.value.isNotEmpty)
+                    Text(databaseError.value, textAlign: TextAlign.center),
+                  TextButton(
+                    onPressed: () => FirebaseAuth.instance.signOut(),
+                    child: const Text('Log out'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        // Firebase Auth knows the email. The database knows the role.
+        // Auth ye3raf el email bas, el role fel database
         final AppUser? profile = findUser(user.email ?? '');
         // Ne7fazo hena 3ashan kol el shashat te3raf meen elly da5el
         currentUser = profile;

@@ -1,6 +1,7 @@
 // What can happen to a booking. The screens call these functions.
 // Kol elly momken ye7sal lel 7agz. El shashat betendah el functions di
 import '../../core/data/app_data.dart';
+import '../../core/data/database.dart';
 import '../../core/data/models.dart';
 
 // FR-11: the bookings of one user, as a customer or as a technician.
@@ -39,6 +40,7 @@ void advanceBooking(Booking booking) {
   // Law fe 5atwa gaya bas
   if (next != null) {
     booking.status = next;
+    saveBooking(booking);
     notifyBoth(booking, 'now $next.');
   }
 }
@@ -49,6 +51,7 @@ void cancelBooking(Booking booking) {
   // Law lessa Booked bas
   if (booking.status == 'Booked') {
     booking.status = 'Cancelled';
+    saveBooking(booking);
     notifyBoth(booking, 'cancelled by the customer.');
   }
 }
@@ -63,6 +66,7 @@ bool payBooking(Booking booking, String card) {
   }
   // Et2abal: 3allem enno madfoo3
   booking.paid = true;
+  saveBooking(booking);
   notifyBoth(booking, '${booking.quotation.price} EGP paid.');
   return true;
 }
@@ -72,10 +76,13 @@ bool payBooking(Booking booking, String card) {
 void reviewBooking(Booking booking, int rating, String review) {
   booking.rating = rating;
   booking.review = review;
+  saveBooking(booking);
 }
 
 // FR-16: send a complaint to the administrator.
 // Shakwa gedeeda, el admin hayshofha 3ando
 void sendComplaint(Booking booking, String text) {
-  complaints.add(Complaint(booking, text));
+  final complaint = Complaint(booking, text);
+  complaints.add(complaint);
+  saveComplaint(complaint);
 }

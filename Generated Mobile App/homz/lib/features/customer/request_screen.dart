@@ -1,6 +1,7 @@
 // FR-08 and FR-09: compare the quotations of a request and accept one.
 // Shashet mo2arnet el as3ar w 2obool wa7ed menhom
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/data/models.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -21,7 +22,7 @@ class RequestScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _RequestScreenState extends State<RequestScreen> {
+class _RequestScreenState extends State<RequestScreen> with LiveData {
   // Benratteb bel se3r fel awel
   String sortBy = 'Price';
 

@@ -1,6 +1,7 @@
 // The main screen of the technician, with three tabs and settings.
 // El shasha el asaseya lel technician: 3 tabs w settings
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../booking/bookings_tab.dart';
@@ -20,7 +21,7 @@ class TechnicianHomeScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
+class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> with LiveData {
   // 0 sho8l, 1 7ogozat, 2 resayel, 3 profile
   int tab = 0;
 
@@ -50,7 +51,8 @@ class _TechnicianHomeScreenState extends State<TechnicianHomeScreen> {
       items = [const BookingsTab()];
     } else if (tab == 2) {
       title = 'Alerts';
-      items = [const NotificationsList()];
+      // Men gher const 3ashan yet7addes
+      items = [NotificationsList()];
     } else {
       title = 'Profile';
       items = [const ProfileForm()];

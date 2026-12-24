@@ -1,6 +1,7 @@
 // The main screen of the customer, with three tabs, settings and a + button.
 // El shasha el asaseya lel customer: 3 tabs, settings, w zorar +
 import 'package:flutter/material.dart';
+import '../../core/data/database.dart';
 import '../../core/data/app_data.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -21,7 +22,7 @@ class CustomerHomeScreen extends StatefulWidget {
 }
 
 // El sho8l beta3 el shasha
-class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> with LiveData {
   // Raqam el tab: 0 home, 1 7ogozat, 2 resayel, 3 profile
   int tab = 0;
 
@@ -51,7 +52,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       items = [const BookingsTab()];
     } else if (tab == 2) {
       title = 'Alerts';
-      items = [const NotificationsList()];
+      // Men gher const 3ashan yet7addes
+      items = [NotificationsList()];
     } else {
       title = 'Profile';
       items = [const ProfileForm()];
@@ -86,7 +88,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         },
         // Zorar +: talab gedeed, w bnebda2 b awel category
         onAdd: () {
-          openScreen(NewRequestScreen(activeCategories()[0]));
+          if (activeCategories().isNotEmpty) {
+            openScreen(NewRequestScreen(activeCategories()[0]));
+          }
         },
       ),
     );

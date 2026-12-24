@@ -1,6 +1,7 @@
 // What the administrator can do.
 // Kol elly el admin ye2dar ye3melo
 import '../../core/data/app_data.dart';
+import '../../core/data/database.dart';
 import '../../core/data/models.dart';
 
 // The numbers on the dashboard: label -> value.
@@ -66,6 +67,7 @@ List<AppUser> waitingTechnicians() {
 void answerTechnician(AppUser technician, String answer) {
   // Ne7faz el rad
   technician.approval = answer;
+  saveUser(technician);
   // Ne2ool lel technician
   notify(technician, 'Your technician account: $answer.');
 }
@@ -82,11 +84,14 @@ bool saveCategory(ServiceCategory? old, String name, String icon) {
   }
   // null = gedeeda
   if (old == null) {
-    categories.add(ServiceCategory(name, icon));
+    final category = ServiceCategory(name, icon);
+    categories.add(category);
+    saveCategoryDocument(category);
   // Mesh null = ta3deel lel 2adeema
   } else {
     old.name = name;
     old.icon = icon;
+    saveCategoryDocument(old);
   }
   return true;
 }
@@ -96,6 +101,7 @@ bool saveCategory(ServiceCategory? old, String name, String icon) {
 void resolveComplaint(Complaint complaint, String decision) {
   // Lama teb2a mesh fadya, el shakwa teb2a Resolved
   complaint.decision = decision;
+  saveComplaint(complaint);
   // Ne2ool lel customer w el technician
   notifyBoth(complaint.booking, 'complaint resolved: $decision');
 }

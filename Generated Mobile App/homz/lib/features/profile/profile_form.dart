@@ -1,6 +1,7 @@
 // FR-03: edit the profile. FR-02: log out. Every role uses this tab.
 // Ta3deel el profile w el 5oroog. El 3 anwa3 byesta3melo nafs el tab
 import 'package:firebase_auth/firebase_auth.dart';
+import '../../core/data/database.dart';
 import 'package:flutter/material.dart';
 import '../../core/data/app_data.dart';
 import '../../core/data/validators.dart';
@@ -49,6 +50,7 @@ class _ProfileFormState extends State<ProfileForm> {
       user.name = nameController.text.trim();
       user.phone = phoneController.text.trim();
       user.address = addressController.text.trim();
+      saveUser(user);
     });
     // Ne2ool lel user en kolo tamam
     showMessage(context, 'Profile saved.');
