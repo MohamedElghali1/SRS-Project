@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # The lectures import package:flutter/material.dart. It still works in this
+    # Flutter version, but Flutter now suggests the new material_ui package.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - web/**
